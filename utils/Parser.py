@@ -75,7 +75,9 @@ class PetriNet:
     def parsePNML(self, filePath):
         try:
             tree = ET.parse(filePath)
+            print('this',tree)
             root = tree.getroot()
+            print('this',root)
         except Exception as e:
             raise Exception(f"Lỗi đọc tệp PNML: {e}")
 
@@ -168,15 +170,3 @@ class PetriNet:
         for a, b in sorted(self.places.items()):
             print(f"  {a} = {b.initialMarking}")
 
-if __name__ == "__main__":
-    net = PetriNet()
-    try:
-        if net.parsePNML('test.pnml'):
-            print("\n--- Biểu Diễn Petri Net Nội Bộ ---")
-            net.printPetriNet()
-            print("\nInitial Marking Vector (theo ID Place được sắp xếp):")
-            print(net.getInitialMarkingVector())
-    except FileNotFoundError:
-        print("Lỗi: Không tìm thấy tệp 'test.pnml'. Vui lòng kiểm tra lại đường dẫn.")
-    except Exception as e:
-        print(f"Lỗi xảy ra trong quá trình phân tích PNML: {e}")

@@ -1,12 +1,15 @@
 <pnml>
   <net id="n1">
+
     <place id="P1">
       <name><text>P1</text></name>
       <initialMarking><text>1</text></initialMarking>
     </place>
+
     <place id="P2">
       <name><text>P2</text></name>
     </place>
+    
     <transition id="T1"><name><text>T1</text></name></transition>
     <arc id="A1" source="P1" target="T1"/>
     <arc id="A2" source="T1" target="P2"/>
