@@ -1,18 +1,23 @@
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 import sys
 import xml.etree.ElementTree as ET
 
+# @dataclass thay thế __init__ 
 @dataclass
-class Place: 
+class Place:  
     id: str
     name: str = ""
     initialMarking: int = 0
+    inputTransitions: List[str] = field(default_factory = list)
+    outputTransitions: List[str] = field(default_factory = list)
 
 @dataclass
 class Transition:
     id: str
     name: str = ""
+    inputPlaces: List[str] = field(default_factory = list)
+    outputPlaces: List[str] = field(default_factory = list)
 
 @dataclass
 class Arc:
@@ -22,9 +27,156 @@ class Arc:
 
 @dataclass
 class PetriNet:
+
+    PNML_NAMESPACE_URI = "http://www.pnml.org/version-2010/grammar/pnml"
+
     places: Dict[str, Place] = field(default_factory = dict)
     transitions: Dict[str, Transition] = field(default_factory = dict)
-    arcs: List[Arc] = field(default_factory=dict)
+    arcs: List[Arc] = field(default_factory = list)
 
+    #tìm kiếm các thông số trong file pnml tiêu chuẩn, nó sẽ có fallback với các thẻ không có namespace
+    def findWithFallback(self, element: ET.Element, tagPath: str) -> Optional[ET.Element]: 
+        nsTagPathParts = tagPath.split('/')
+        nsTagPathParts[0] = f'{{{self.PNML_NAMESPACE_URI}}}{nsTagPathParts[0]}'
+        nsTagPath = '/'.join(nsTagPathParts)
+        
+        result = element.find(nsTagPath)
+        
+        if result is None:
+            result = element.find(tagPath)
+        return result
+
+    #tìm kiếm text trong thẻ <name>/<text> 
+    def getName(self, element: ET.Element) -> str:
+        nameElement = self.findWithFallback(element, 'name/text') 
+        
+        if nameElement is not None and nameElement.text:
+            return nameElement.text.strip()
+        return ""
+    
+    #tìm kiếm giá trị initial marking trong place
+    def getInitialMarking(self, placeElement: ET.Element) -> int:
+        markingElement = self.findWithFallback(placeElement, 'initialMarking/text') 
+        
+        if markingElement is None or not markingElement.text:
+            return 0
+        try:
+            return int(markingElement.text.strip())
+        except ValueError:
+            return 0
+                        
+    #tạo danh sách initial marking theo place
+    def getInitialMarkingVector(self):
+        sortedPlaceIds = sorted(self.places.keys())
+        markingVector = [self.places[pID].initialMarking for pID in sortedPlaceIds]
+        return markingVector
+    
+    #hàm đọc file pnml
+    def parsePNML(self, filePath):
+        try:
+            tree = ET.parse(filePath)
+            root = tree.getroot()
+        except Exception as e:
+            raise Exception(f"Lỗi đọc tệp PNML: {e}")
+
+        netElement = root.find(f'{{{self.PNML_NAMESPACE_URI}}}net')
+        if netElement is None:
+            netElement = root.find('net') 
+
+        if netElement is None:
+            print("Lỗi: Không tìm thấy thẻ <net> trong tệp PNML.")
+            return False 
+        
+        self.parsePlaces(netElement)
+        self.parseTransitions(netElement)
+        self.parseArcs(netElement) 
+        self.verifyConsistency()
+        return True
+    
+    #dùng để tìm ra danh sách các thẻ cùng loại (place, transition, arc)
+    def parseElements(self, netElement: ET.Element, tag: str) -> List[ET.Element]:
+        elements = netElement.findall(f'{{{self.PNML_NAMESPACE_URI}}}{tag}')
+        if not elements:
+            elements = netElement.findall(tag)
+        return elements
+
+    #tạo ra các place
+    def parsePlaces(self, netElement: ET.Element):
+        for placeElement in self.parseElements(netElement, 'place'): 
+            placeID = placeElement.get('id')
+            placeName = self.getName(placeElement)
+            placeInitialMarking = self.getInitialMarking(placeElement)
+            self.places[placeID] = Place(placeID, placeName, placeInitialMarking)
+
+    #tạo ra các transition
+    def parseTransitions(self, netElement: ET.Element):
+        for transitionElement in self.parseElements(netElement, 'transition'): 
+            transitionId = transitionElement.get('id')
+            transitionName = self.getName(transitionElement)
+            self.transitions[transitionId] = Transition(transitionId, transitionName)
+    
+    #tạo ra các arc
+    def parseArcs(self, netElement: ET.Element): 
+        for arcElement in self.parseElements(netElement, 'arc'): 
+            arcId = arcElement.get('id')
+            arcSource = arcElement.get('source')
+            arcTarget = arcElement.get('target')
+            
+            self.arcs.append(Arc(arcId, arcSource, arcTarget))
+            
+            if arcSource in self.places and arcTarget in self.transitions:
+                self.places[arcSource].outputTransitions.append(arcTarget) 
+                self.transitions[arcTarget].inputPlaces.append(arcSource) 
+            elif arcSource in self.transitions and arcTarget in self.places:
+                self.transitions[arcSource].outputPlaces.append(arcTarget) 
+                self.places[arcTarget].inputTransitions.append(arcSource) 
+            else:
+                 print(f"Cảnh báo: Cung không hợp lệ hoặc kết nối giữa hai Place/Transition: {arcSource} -> {arcTarget}")
+    
+    #kiểm tra đầu vào của file
+    def verifyConsistency(self):
+        allGood = True
+        
+        for tID, transition in self.transitions.items():
+            if not transition.inputPlaces: 
+                print(f"Cảnh báo: Transition '{tID}' không có cung đầu vào.")
+                allGood = False
+            if not transition.outputPlaces: 
+                print(f"Cảnh báo: Transition '{tID}' không có cung đầu ra.")
+                allGood = False
+                
+        for pID, place in self.places.items():
+            isConnected = place.inputTransitions or place.outputTransitions 
+            if not isConnected and place.initialMarking == 0:
+                print(f"Cảnh báo: Place '{pID}' không có kết nối và không có token ban đầu.")
+                allGood = False
+            
+        if allGood:
+            print("Kiểm tra tính nhất quán cấu trúc cơ bản: Hoàn thành.")
+        else:
+            print("Kiểm tra tính nhất quán cấu trúc cơ bản: Có cảnh báo/lỗi.")
+
+    #in ra petri net 
     def printPetriNet(self):
-        print("PetriNet: ({len}")
+        print(f"Petri Net Places ({len(self.places)}):" , ",".join(self.places.keys()))
+        print(f"Transitions ({len(self.transitions)}):" , ",".join(self.transitions.keys()))
+        print(f"Arc ({len(self.arcs)}):")
+        for a in self.arcs:
+            # Loại bỏ hiển thị weight
+            print(f" {a.id}: {a.source} -> {a.target}")
+        print("Initial Marking:")
+        for a, b in sorted(self.places.items()):
+            print(f"  {a} = {b.initialMarking}")
+
+if __name__ == "__main__":
+    net = PetriNet()
+    try:
+        if net.parsePNML('test.pnml'):
+            print("\n--- Biểu Diễn Petri Net Nội Bộ ---")
+            net.printPetriNet()
+            print("\nInitial Marking Vector (theo ID Place được sắp xếp):")
+            print(net.getInitialMarkingVector())
+    except FileNotFoundError:
+        print("Lỗi: Không tìm thấy tệp 'test.pnml'. Vui lòng kiểm tra lại đường dẫn.")
+    except Exception as e:
+        print(f"Lỗi xảy ra trong quá trình phân tích PNML: {e}")
