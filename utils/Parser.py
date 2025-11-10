@@ -70,7 +70,11 @@ class PetriNet:
         sortedPlaceIds = sorted(self.places.keys())
         markingVector = [self.places[pID].initialMarking for pID in sortedPlaceIds]
         return markingVector
-    
+    # tạo init marking dưới dạng map
+    def getInitialMarkingMap(self): 
+        sortedPlaceIds = sorted(self.places.keys())
+        markingMap = {pID:self.places[pID].initialMarking for pID in sortedPlaceIds}
+        return markingMap 
     #hàm đọc file pnml
     def parsePNML(self, filePath):
         try:
@@ -170,3 +174,15 @@ class PetriNet:
         for a, b in sorted(self.places.items()):
             print(f"  {a} = {b.initialMarking}")
 
+# if __name__ == "__main__":
+#     net = PetriNet()
+#     try:
+#         if net.parsePNML('data/test.pnml'):
+#             print("\n--- Biểu Diễn Petri Net Nội Bộ ---")
+#             net.printPetriNet()
+#             print("\nInitial Marking Vector (theo ID Place được sắp xếp):")
+#             print(net.getInitialMarkingVector())
+#     except FileNotFoundError:
+#         print("Lỗi: Không tìm thấy tệp 'test.pnml'. Vui lòng kiểm tra lại đường dẫn.")
+#     except Exception as e:
+#         print(f"Lỗi xảy ra trong quá trình phân tích PNML: {e}")

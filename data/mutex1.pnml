@@ -1,0 +1,41 @@
+<pnml>
+  <net id="n2">
+<!-- Places -->
+    <place id="P1">
+      <name><text>P1</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="P2">
+      <name><text>P2</text></name>
+    </place>
+    <place id="mutex">
+      <name><text>MUTEX</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="P3">
+      <name><text>P3</text></name>
+    </place>
+    <place id="P4">
+      <name><text>P4</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+<!-- Transitions -->
+    <transition id="T1"><name><text>T1</text></name></transition>
+    <transition id="T2"><name><text>T2</text></name></transition>
+    <transition id="T3"><name><text>T3</text></name></transition>
+    <transition id="T4"><name><text>T4</text></name></transition>
+<!-- Arcs -->
+    <arc id="a1" source="P1" target="T1"/>
+    <arc id="a1" source="T2" target="P1"/>
+    <arc id="a1" source="T1" target="P2"/>
+    <arc id="a1" source="P2" target="T2"/>
+    <arc id="a1" source="T2" target="mutex"/>
+    <arc id="a1" source="mutex" target="T1"/>
+    <arc id="a1" source="mutex" target="T3"/>
+    <arc id="a1" source="T4" target="mutex"/>
+    <arc id="a1" source="T4" target="P4"/>
+    <arc id="a1" source="P4" target="T3"/>
+    <arc id="a1" source="T3" target="P3"/>
+    <arc id="a2" source="P3" target="T4"/>
+  </net>
+</pnml>

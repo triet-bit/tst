@@ -1,0 +1,65 @@
+<pnml>
+  <net id="dining_philosophers_3" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name><text>Dining Philosophers (3 philosophers, 1-safe)</text></name>
+
+    <!-- Places -->
+    <!-- Philosophers' states -->
+    <place id="Thinking0"><name><text>Thinking0</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="Eating0"><name><text>Eating0</text></name></place>
+
+    <place id="Thinking1"><name><text>Thinking1</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="Eating1"><name><text>Eating1</text></name></place>
+
+    <place id="Thinking2"><name><text>Thinking2</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="Eating2"><name><text>Eating2</text></name></place>
+
+    <!-- Forks -->
+    <place id="Fork0"><name><text>Fork0</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="Fork1"><name><text>Fork1</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="Fork2"><name><text>Fork2</text></name><initialMarking><text>1</text></initialMarking></place>
+
+    <!-- Transitions -->
+    <transition id="Take0"><name><text>Take0</text></name></transition>
+    <transition id="Put0"><name><text>Put0</text></name></transition>
+
+    <transition id="Take1"><name><text>Take1</text></name></transition>
+    <transition id="Put1"><name><text>Put1</text></name></transition>
+
+    <transition id="Take2"><name><text>Take2</text></name></transition>
+    <transition id="Put2"><name><text>Put2</text></name></transition>
+
+    <!-- Arcs for Philosopher 0 -->
+    <arc id="a01" source="Thinking0" target="Take0"/>
+    <arc id="a02" source="Fork0" target="Take0"/>
+    <arc id="a03" source="Fork1" target="Take0"/>
+    <arc id="a04" source="Take0" target="Eating0"/>
+
+    <arc id="a05" source="Eating0" target="Put0"/>
+    <arc id="a06" source="Put0" target="Thinking0"/>
+    <arc id="a07" source="Put0" target="Fork0"/>
+    <arc id="a08" source="Put0" target="Fork1"/>
+
+    <!-- Arcs for Philosopher 1 -->
+    <arc id="a11" source="Thinking1" target="Take1"/>
+    <arc id="a12" source="Fork1" target="Take1"/>
+    <arc id="a13" source="Fork2" target="Take1"/>
+    <arc id="a14" source="Take1" target="Eating1"/>
+
+    <arc id="a15" source="Eating1" target="Put1"/>
+    <arc id="a16" source="Put1" target="Thinking1"/>
+    <arc id="a17" source="Put1" target="Fork1"/>
+    <arc id="a18" source="Put1" target="Fork2"/>
+
+    <!-- Arcs for Philosopher 2 -->
+    <arc id="a21" source="Thinking2" target="Take2"/>
+    <arc id="a22" source="Fork2" target="Take2"/>
+    <arc id="a23" source="Fork0" target="Take2"/>
+    <arc id="a24" source="Take2" target="Eating2"/>
+
+    <arc id="a25" source="Eating2" target="Put2"/>
+    <arc id="a26" source="Put2" target="Thinking2"/>
+    <arc id="a27" source="Put2" target="Fork2"/>
+    <arc id="a28" source="Put2" target="Fork0"/>
+
+  </net>
+</pnml>

@@ -1,0 +1,25 @@
+<pnml>
+  <net id="ring_net">
+    <name><text>Token Ring (3 nodes)</text></name>
+
+    <!-- Places (token positions) -->
+    <place id="T0"><name><text>T0</text></name><initialMarking><text>1</text></initialMarking></place>
+    <place id="T1"><name><text>T1</text></name></place>
+    <place id="T2"><name><text>T2</text></name></place>
+
+    <!-- Transitions moving token clockwise -->
+    <transition id="move_0_to_1"/>
+    <transition id="move_1_to_2"/>
+    <transition id="move_2_to_0"/>
+
+    <!-- Arcs -->
+    <arc id="r1" source="T0" target="move_0_to_1"/>
+    <arc id="r2" source="move_0_to_1" target="T1"/>
+
+    <arc id="r3" source="T1" target="move_1_to_2"/>
+    <arc id="r4" source="move_1_to_2" target="T2"/>
+
+    <arc id="r5" source="T2" target="move_2_to_0"/>
+    <arc id="r6" source="move_2_to_0" target="T0"/>
+  </net>
+</pnml>
