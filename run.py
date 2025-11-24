@@ -1,7 +1,28 @@
 from utils.Parser import PetriNet
+from utils.DFS import ReachabilityProbing
 
-
-
+# res = []
+# def dfs(i,init_state,transitions): 
+#     if list(init_state.values()) in res:
+#         return True
+#     if  i > 2**len(init_state): 
+#         return True
+#     res.append(list(init_state.values()))
+#     # finding next transition
+#     for transition in transitions: 
+#         print("1.", transition)
+#         if not all(init_state[p] == 1 for p in transitions[transition].inputPlaces):
+#             continue  
+#         if len(transitions[transition].inputPlaces) !=0: # transition co input
+#             next_state = init_state.copy()
+#             for inputplace in transitions[transition].inputPlaces: 
+#                 if next_state[inputplace] == 1: 
+#                     next_state[inputplace] = 0
+#             for outputplace in transitions[transition].outputPlaces: 
+#                     next_state[outputplace] = min(1,next_state[outputplace]+1)
+#             dfs(i+1,next_state,transitions)
+#     return False
+    
 if __name__ == "__main__":
     net = PetriNet()
     try:
@@ -23,6 +44,7 @@ if __name__ == "__main__":
             # Sắp xếp kết quả để dễ đọc
             for marking in sorted(list(reachable_markings)):
                 print(f"{marking}")
+
         
     except FileNotFoundError:
         print("Lỗi: Không tìm thấy tệp 'test.pnml'. Vui lòng kiểm tra lại đường dẫn.")
