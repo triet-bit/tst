@@ -1,12 +1,12 @@
 <pnml>
   <net id="n1">
 
-    <place id="P1">
+    <place id="P1" weight="5">
       <name><text>P1</text></name>
       <initialMarking><text>1</text></initialMarking>
     </place>
 
-    <place id="P2">
+    <place id="P2" weight="6">
       <name><text>P2</text></name>
     </place>
     
