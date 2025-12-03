@@ -4,8 +4,8 @@ import functools
 import subprocess
 import copy 
 import numpy as np
-from Parser import *
-from Explicit import *
+from src.Parser import *
+from src.Explicit import *
 
 def graph2image(graph): 
     dot_file = "bdd.dot"

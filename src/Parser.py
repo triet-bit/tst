@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 import sys
 import xml.etree.ElementTree as ET
-
+from collections import deque
 # @dataclass thay thế __init__ 
 @dataclass
 class Place:  
