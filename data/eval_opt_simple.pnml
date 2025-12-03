@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<pnml>
+  <net id="n1">
+    <place id="P_Start" weight="0">
+      <name>
+        <text>P_Start</text>
+      </name>
+      <initialMarking>
+        <text>1</text>
+      </initialMarking>
+    </place>
+    <place id="P_High" weight="100">
+      <name>
+        <text>P_High</text>
+      </name>
+    </place>
+    <place id="P_Low" weight="10">
+      <name>
+        <text>P_Low</text>
+      </name>
+    </place>
+    <place id="P_Negative" weight="-50">
+      <name>
+        <text>P_Negative</text>
+      </name>
+    </place>
+    <transition id="T_High">
+      <name>
+        <text>T_High</text>
+      </name>
+    </transition>
+    <arc id="P_Start_to_T_High" source="P_Start" target="T_High"/>
+    <arc id="T_High_to_P_High" source="T_High" target="P_High"/>
+    <transition id="T_Low">
+      <name>
+        <text>T_Low</text>
+      </name>
+    </transition>
+    <arc id="P_Start_to_T_Low" source="P_Start" target="T_Low"/>
+    <arc id="T_Low_to_P_Low" source="T_Low" target="P_Low"/>
+    <transition id="T_Bad">
+      <name>
+        <text>T_Bad</text>
+      </name>
+    </transition>
+    <arc id="P_Start_to_T_Bad" source="P_Start" target="T_Bad"/>
+    <arc id="T_Bad_to_P_Negative" source="T_Bad" target="P_Negative"/>
+  </net>
+</pnml>
