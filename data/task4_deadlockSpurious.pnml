@@ -1,0 +1,46 @@
+<!-- 
+chay test 4 
+-->
+<pnml>
+  <net id="n1">
+    <place id="P_Active" weight="0">
+      <name>
+        <text>P_Active</text>
+      </name>
+      <initialMarking>
+        <text>1</text>
+      </initialMarking>
+    </place>
+    <transition id="T_Loop">
+      <name>
+        <text>T_Loop</text>
+      </name>
+    </transition>
+    <arc id="P_Active_to_T_Loop" source="P_Active" target="T_Loop"/>
+    <arc id="T_Loop_to_P_Active" source="T_Loop" target="P_Active"/>
+    <place id="P_Gate" weight="0">
+      <name>
+        <text>P_Gate</text>
+      </name>
+    </place>
+    <place id="P_Trap" weight="0">
+      <name>
+        <text>P_Trap</text>
+      </name>
+    </place>
+    <transition id="T_Enter">
+      <name>
+        <text>T_Enter</text>
+      </name>
+    </transition>
+    <arc id="P_Gate_to_T_Enter" source="P_Gate" target="T_Enter"/>
+    <arc id="T_Enter_to_P_Trap" source="T_Enter" target="P_Trap"/>
+    <transition id="T_Gate_Loop">
+      <name>
+        <text>T_Gate_Loop</text>
+      </name>
+    </transition>
+    <arc id="P_Gate_to_T_Gate_Loop" source="P_Gate" target="T_Gate_Loop"/>
+    <arc id="T_Gate_Loop_to_P_Gate" source="T_Gate_Loop" target="P_Gate"/>
+  </net>
+</pnml>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+ <net id="n1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+  <name>
+   <text>Dining Philosophers N=5</text>
+  </name>
+  <page id="page0">
+   <place id="fork_0">
+    <name><text>fork_0</text></name>
+    <initialMarking><text>1</text></initialMarking>
+   </place>
+   <place id="eat_0">
+    <name><text>eat_0</text></name>
+    <initialMarking><text>0</text></initialMarking>
+   </place>
+   <place id="fork_1">
+    <name><text>fork_1</text></name>
+    <initialMarking><text>1</text></initialMarking>
+   </place>
+   <place id="eat_1">
+    <name><text>eat_1</text></name>
+    <initialMarking><text>0</text></initialMarking>
+   </place>
+   <place id="fork_2">
+    <name><text>fork_2</text></name>
+    <initialMarking><text>1</text></initialMarking>
+   </place>
+   <place id="eat_2">
+    <name><text>eat_2</text></name>
+    <initialMarking><text>0</text></initialMarking>
+   </place>
+   <place id="fork_3">
+    <name><text>fork_3</text></name>
+    <initialMarking><text>1</text></initialMarking>
+   </place>
+   <place id="eat_3">
+    <name><text>eat_3</text></name>
+    <initialMarking><text>0</text></initialMarking>
+   </place>
+   <place id="fork_4">
+    <name><text>fork_4</text></name>
+    <initialMarking><text>1</text></initialMarking>
+   </place>
+   <place id="eat_4">
+    <name><text>eat_4</text></name>
+    <initialMarking><text>0</text></initialMarking>
+   </place>
+   <transition id="t_start_0">
+    <name><text>start_0</text></name>
+   </transition>
+   <transition id="t_end_0">
+    <name><text>end_0</text></name>
+   </transition>
+   <arc id="a_s_0_1" source="fork_0" target="t_start_0"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_0_2" source="fork_1" target="t_start_0"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_0_3" source="t_start_0" target="eat_0"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_0_1" source="eat_0" target="t_end_0"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_0_2" source="t_end_0" target="fork_0"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_0_3" source="t_end_0" target="fork_1"><inscription><text>1</text></inscription></arc>
+   <transition id="t_start_1">
+    <name><text>start_1</text></name>
+   </transition>
+   <transition id="t_end_1">
+    <name><text>end_1</text></name>
+   </transition>
+   <arc id="a_s_1_1" source="fork_1" target="t_start_1"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_1_2" source="fork_2" target="t_start_1"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_1_3" source="t_start_1" target="eat_1"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_1_1" source="eat_1" target="t_end_1"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_1_2" source="t_end_1" target="fork_1"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_1_3" source="t_end_1" target="fork_2"><inscription><text>1</text></inscription></arc>
+   <transition id="t_start_2">
+    <name><text>start_2</text></name>
+   </transition>
+   <transition id="t_end_2">
+    <name><text>end_2</text></name>
+   </transition>
+   <arc id="a_s_2_1" source="fork_2" target="t_start_2"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_2_2" source="fork_3" target="t_start_2"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_2_3" source="t_start_2" target="eat_2"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_2_1" source="eat_2" target="t_end_2"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_2_2" source="t_end_2" target="fork_2"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_2_3" source="t_end_2" target="fork_3"><inscription><text>1</text></inscription></arc>
+   <transition id="t_start_3">
+    <name><text>start_3</text></name>
+   </transition>
+   <transition id="t_end_3">
+    <name><text>end_3</text></name>
+   </transition>
+   <arc id="a_s_3_1" source="fork_3" target="t_start_3"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_3_2" source="fork_4" target="t_start_3"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_3_3" source="t_start_3" target="eat_3"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_3_1" source="eat_3" target="t_end_3"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_3_2" source="t_end_3" target="fork_3"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_3_3" source="t_end_3" target="fork_4"><inscription><text>1</text></inscription></arc>
+   <transition id="t_start_4">
+    <name><text>start_4</text></name>
+   </transition>
+   <transition id="t_end_4">
+    <name><text>end_4</text></name>
+   </transition>
+   <arc id="a_s_4_1" source="fork_4" target="t_start_4"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_4_2" source="fork_0" target="t_start_4"><inscription><text>1</text></inscription></arc>
+   <arc id="a_s_4_3" source="t_start_4" target="eat_4"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_4_1" source="eat_4" target="t_end_4"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_4_2" source="t_end_4" target="fork_4"><inscription><text>1</text></inscription></arc>
+   <arc id="a_e_4_3" source="t_end_4" target="fork_0"><inscription><text>1</text></inscription></arc>
+  </page>
+ </net>
+</pnml>
