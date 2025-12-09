@@ -4,8 +4,8 @@ import functools
 import subprocess
 import copy 
 import numpy as np
-from src.Parser import *
-from src.Explicit import *
+from Parser import *
+from Explicit import *
 
 def graph2image(graph): 
     dot_file = "bdd.dot"
@@ -55,7 +55,7 @@ class SymbolicPetriNet:
                 idx = self.place_mappings[input_name]
                 enable_term = enable_term & self.X[idx]
             # update 
-            print('enable_term', bdd2expr(enable_term))
+            #print('enable_term', bdd2expr(enable_term))
             # xet th p->t->p, tuc la self loop
             set_inputs = set(transition_obj.inputPlaces)
             set_outputs = set(transition_obj.outputPlaces)
@@ -68,7 +68,7 @@ class SymbolicPetriNet:
             for output_name in set_outputs: 
                 idx = self.place_mappings[output_name]
                 update_term = update_term & self.X_prime[idx]
-            print('update_term', bdd2expr(update_term))
+            #print('update_term', bdd2expr(update_term))
             # frame condition
             frame_term = BDDONE
             common_places  = set_inputs.union(set_outputs)
@@ -77,13 +77,13 @@ class SymbolicPetriNet:
                 if name not in common_places: 
                     idx = self.place_mappings[name]
                     frame_term = frame_term &  ~(self.X_prime[idx] ^ self.X[idx] )
-            print('frame_term',frame_term)
+            #print('frame_term',frame_term)
             
             transition_term = enable_term & update_term & frame_term
-            print('transition_term',bdd2expr(transition_term))
-            print('before total', bdd2expr(total))
+            #print('transition_term',bdd2expr(transition_term))
+            #print('before total', bdd2expr(total))
             total = total | transition_term
-            print('after total', bdd2expr(total))
+            #print('after total', bdd2expr(total))
         return total
     def compute_image(self,cur_state): 
         step1 = cur_state & self.transition_relating()
@@ -108,6 +108,7 @@ class SymbolicPetriNet:
         return R
 
 if __name__ == "__main__":
+    from task5 import OptimizingTargetFunc
 
     net = PetriNet()
     net.parsePNML('data/dining_3_philosophers.pnml')
