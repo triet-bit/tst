@@ -1,0 +1,88 @@
+<?xml version="1.0" ?>
+<pnml>
+  <net id="large_ring_net">
+    <place id="P1"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P2"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P3"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P4"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P5"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P6"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P7"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P8"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P9"><initialMarking><text>1</text></initialMarking></place>
+    <place id="P10"><initialMarking><text>1</text></initialMarking></place>
+
+    <place id="H1"/> <place id="H2"/> <place id="H3"/> <place id="H4"/> <place id="H5"/>
+    <place id="H6"/> <place id="H7"/> <place id="H8"/> <place id="H9"/> <place id="H10"/>
+
+    <transition id="T1_Grab"><name><text>T1_Start</text></name></transition>
+    <arc source="P1" target="T1_Grab"/><arc source="T1_Grab" target="H1"/>
+
+    <transition id="T2_Grab"><name><text>T2_Start</text></name></transition>
+    <arc source="P2" target="T2_Grab"/><arc source="T2_Grab" target="H2"/>
+
+    <transition id="T3_Grab"><name><text>T3_Start</text></name></transition>
+    <arc source="P3" target="T3_Grab"/><arc source="T3_Grab" target="H3"/>
+    
+    <transition id="T4_Grab"><name><text>T4_Start</text></name></transition>
+    <arc source="P4" target="T4_Grab"/><arc source="T4_Grab" target="H4"/>
+
+    <transition id="T5_Grab"><name><text>T5_Start</text></name></transition>
+    <arc source="P5" target="T5_Grab"/><arc source="T5_Grab" target="H5"/>
+
+    <transition id="T6_Grab"><name><text>T6_Start</text></name></transition>
+    <arc source="P6" target="T6_Grab"/><arc source="T6_Grab" target="H6"/>
+
+    <transition id="T7_Grab"><name><text>T7_Start</text></name></transition>
+    <arc source="P7" target="T7_Grab"/><arc source="T7_Grab" target="H7"/>
+
+    <transition id="T8_Grab"><name><text>T8_Start</text></name></transition>
+    <arc source="P8" target="T8_Grab"/><arc source="T8_Grab" target="H8"/>
+    
+    <transition id="T9_Grab"><name><text>T9_Start</text></name></transition>
+    <arc source="P9" target="T9_Grab"/><arc source="T9_Grab" target="H9"/>
+
+    <transition id="T10_Grab"><name><text>T10_Start</text></name></transition>
+    <arc source="P10" target="T10_Grab"/><arc source="T10_Grab" target="H10"/>
+
+    <transition id="T1_Finish"><name><text>T1_End</text></name></transition>
+    <arc source="H1" target="T1_Finish"/><arc source="P2" target="T1_Finish"/>
+    <arc source="T1_Finish" target="P1"/><arc source="T1_Finish" target="P2"/>
+
+    <transition id="T2_Finish"><name><text>T2_End</text></name></transition>
+    <arc source="H2" target="T2_Finish"/><arc source="P3" target="T2_Finish"/>
+    <arc source="T2_Finish" target="P2"/><arc source="T2_Finish" target="P3"/>
+
+    <transition id="T3_Finish"><name><text>T3_End</text></name></transition>
+    <arc source="H3" target="T3_Finish"/><arc source="P4" target="T3_Finish"/>
+    <arc source="T3_Finish" target="P3"/><arc source="T3_Finish" target="P4"/>
+
+    <transition id="T4_Finish"><name><text>T4_End</text></name></transition>
+    <arc source="H4" target="T4_Finish"/><arc source="P5" target="T4_Finish"/>
+    <arc source="T4_Finish" target="P4"/><arc source="T4_Finish" target="P5"/>
+
+    <transition id="T5_Finish"><name><text>T5_End</text></name></transition>
+    <arc source="H5" target="T5_Finish"/><arc source="P6" target="T5_Finish"/>
+    <arc source="T5_Finish" target="P5"/><arc source="T5_Finish" target="P6"/>
+
+    <transition id="T6_Finish"><name><text>T6_End</text></name></transition>
+    <arc source="H6" target="T6_Finish"/><arc source="P7" target="T6_Finish"/>
+    <arc source="T6_Finish" target="P6"/><arc source="T6_Finish" target="P7"/>
+
+    <transition id="T7_Finish"><name><text>T7_End</text></name></transition>
+    <arc source="H7" target="T7_Finish"/><arc source="P8" target="T7_Finish"/>
+    <arc source="T7_Finish" target="P7"/><arc source="T7_Finish" target="P8"/>
+
+    <transition id="T8_Finish"><name><text>T8_End</text></name></transition>
+    <arc source="H8" target="T8_Finish"/><arc source="P9" target="T8_Finish"/>
+    <arc source="T8_Finish" target="P8"/><arc source="T8_Finish" target="P9"/>
+
+    <transition id="T9_Finish"><name><text>T9_End</text></name></transition>
+    <arc source="H9" target="T9_Finish"/><arc source="P10" target="T9_Finish"/>
+    <arc source="T9_Finish" target="P9"/><arc source="T9_Finish" target="P10"/>
+
+    <transition id="T10_Finish"><name><text>T10_End</text></name></transition>
+    <arc source="H10" target="T10_Finish"/><arc source="P1" target="T10_Finish"/>
+    <arc source="T10_Finish" target="P10"/><arc source="T10_Finish" target="P1"/>
+  </net>
+</pnml>
