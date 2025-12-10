@@ -13,7 +13,7 @@ class DeadlockDetectorILP:
     def detectDeadlock(self, reachableMarkingsBDD): 
         
         # Khởi tạo bài toán ILP
-        ilpProblem = pulp.LpProblem("Deadlock Detector", pulp.LpMaximize)
+        ilpProblem = pulp.LpProblem("Deadlock_Detector", pulp.LpMaximize)
         
         # Tạo biến ILP: placeVars[p] = 1 nếu place p có token, ngược lại = 0
         placeVars = {p: pulp.LpVariable(f"x_{p}", cat='Binary') for p in self.places}
@@ -67,7 +67,7 @@ class DeadlockDetectorILP:
             
             else:
                 # Trường hợp Dead Marking nhưng Unreachable 
-                # Ta cần thêm một "Cut Constraint" vào ILP để loại bỏ nghiệm này và tìm nghiệm khác.
+                # "Cut Constraint" để loại bỏ nghiệm này và tìm nghiệm khác.
                 # sum(vars_is_1) - sum(vars_is_0) <= count(vars_is_1) - 1
                 
                 activeVars = [placeVars[p] for p, v in candidateMarkingMap.items() if v == 1]
@@ -83,17 +83,12 @@ if __name__ == "__main__":
     from task3 import SymbolicPetriNet
 
     # Danh sách file cần test
-    files = ['simple.pnml', 'philo_5.pnml', 'philo_6.pnml', 'philo_10.pnml', 'philo_15.pnml', 'philo_20.pnml', 'philo_25.pnml', 'task4_deadlockSpurious.pnml']
+    files = ['task4_basic.pnml', 'task4_medium.pnml', 'task4_deadlockSpurious.pnml']
 
     for filename in files:
         filepath = f'../data/{filename}'
-        
-        # Kiểm tra file tồn tại
-        if not os.path.exists(filepath):
-            print(f"\n[!] Không tìm thấy file: {filename}")
-            continue
 
-        print(f"\n{'='*20} ĐANG XỬ LÝ: {filename} {'='*20}")
+        print(f"\n{'='*20} {filename} {'='*20}")
         
         # Bắt đầu tính giờ
         start_time = time.time()
@@ -138,4 +133,3 @@ if __name__ == "__main__":
             print(f"LỖI KHI CHẠY FILE NÀY: {e}")
             
     print("\n" + "="*60)
-    print("HOÀN TẤT KIỂM TRA TOÀN BỘ.")
