@@ -4,16 +4,19 @@ import functools
 import subprocess
 import copy 
 import numpy as np
-from Parser import *
-from Explicit import *
+import tracemalloc
+from Task1_Parser import *
+from Task2_Explicit import *
 
 def graph2image(graph): 
     dot_file = "bdd.dot"
     with open(dot_file,'w') as f: 
         f.write(graph.to_dot())
-    png_file = 'bdd.png'
+    png_file = 'minh hoa.png'
     subprocess.run(["dot", "-Tpng", dot_file, "-o", png_file])
-    print("Created!", png_file)
+    print("-" * 30)
+    print("Da tao ra hinh anh minh hoa:", png_file)
+    print("-" * 30)
 
 class SymbolicPetriNet: 
     """
@@ -107,29 +110,83 @@ class SymbolicPetriNet:
             i += 1
         return R
 
-if __name__ == "__main__":
-    from task5 import OptimizingTargetFunc
+def graph2image(graph, output_name="bdd"): 
+    dot_file = f"{output_name}.dot"
+    png_file = f"{output_name}.png"
+    
+    with open(dot_file,'w') as f: 
+        f.write(graph.to_dot())
+    
+    # Kiểm tra xem có lệnh dot (Graphviz) không để tránh lỗi crash
+    try:
+        subprocess.run(["dot", "-Tpng", dot_file, "-o", png_file], check=True)
+        print(f"   [INFO] Đã tạo ảnh minh họa BDD: {png_file}")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        print(f"   [WARNING] Không thể tạo ảnh (cần cài đặt Graphviz). File dot vẫn được lưu tại: {dot_file}")
 
-    net = PetriNet()
-    net.parsePNML('data/dining_3_philosophers.pnml')
-    print('==',net.getInitialMarkingVector())
-    print(">>>>>", ReachabilityProbing(transitions=net.transitions, initial_state=net.getInitialMarkingMap()).run())
-    print("-" * 30)
-    petri_net_bdd = SymbolicPetriNet(init_state=net.getInitialMarkingMap(),places=list(net.places.keys()),transitions=net.transitions)
-    weights = list(net.getWeightMap().values()) # access by indexing
-    print("something", weights)
-    print('****',petri_net_bdd.init_states)
-    image = petri_net_bdd.build_graph()
-    print(id(image.node))
-    print(image.node)
-    # graph2image(image)
-    print(bdd2expr(image))
-    print("-" * 30)
-    reachables = ReachabilityProbing(transitions=net.transitions, initial_state=net.getInitialMarkingMap()).run()
-    optim = OptimizingTargetFunc(reachables=reachables,
-                                weights=weights, 
-                                image=image
-                                )
-    print(optim.dynamic_programming_method())
-    print(optim.naive_method())
-    print(optim.branch_and_bound_method())
+if __name__ == "__main__":
+    import os
+    import time
+
+    # Danh sách file test cho Task 3
+    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+
+    print(f"{'='*30} TASK 3: SYMBOLIC REACHABILITY (BDD) {'='*30}")
+
+    for filename in files:
+        filepath = f'../data/{filename}'
+        if not os.path.exists(filepath):
+             filepath = f'data/{filename}'
+
+        print(f"\n{'='*20} {filename} {'='*20}")
+
+        print(f"\n>>> Đang xử lý file: {filename}")
+        start_time = time.time()
+
+        try:
+            # 1. Parse
+            net = PetriNet()
+            if not os.path.exists(filepath):
+                print(f"   [SKIP] Không tìm thấy file: {filepath}")
+                continue
+            net.parsePNML(filepath)
+            
+            # 2. Setup Symbolic Net
+            print(f"   + Khởi tạo Symbolic Petri Net...")
+            petri_net_bdd = SymbolicPetriNet(
+                init_state=net.getInitialMarkingMap(),
+                places=list(net.places.keys()),
+                transitions=net.transitions
+            )
+
+            # 3. Build BDD Graph
+            print(f"   + Đang xây dựng BDD (Reachability Analysis)...")
+            tracemalloc.start()
+            bdd_image = petri_net_bdd.build_graph()
+            current_mem, peak_mem = tracemalloc.get_traced_memory()
+            tracemalloc.stop()
+            # 4. In kết quả
+            # Đếm số node BDD (kích thước biểu diễn)
+            print(f"   + BDD Object ID: {id(bdd_image.node)}")
+            
+            # In biểu thức logic (chỉ in nếu ngắn)
+            expr = bdd2expr(bdd_image)
+            expr_str = str(expr)
+
+            print(f"   + Logical Expression: {expr_str}")
+
+            # 5. Tạo ảnh minh họa (tên file ảnh dựa theo tên file pnml)
+            base_name = os.path.splitext(filename)[0]
+            graph2image(bdd_image, output_name=f"bdd_{base_name}")
+
+            run_time = time.time() - start_time
+            print(f"   -> Thời gian thực thi: {run_time:.4f}s")
+
+            print(f"   -> Bộ nhớ tiêu thụ (Peak): {peak_mem / 1024 / 1024:.4f} MB")
+
+        except Exception as e:
+            print(f"   [ERROR] Lỗi khi xử lý file {filename}: {e}")
+            import traceback
+            traceback.print_exc()
+
+    print("\n" + "="*80)

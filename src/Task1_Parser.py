@@ -12,6 +12,7 @@ class Place:
     id: str
     name: str = ""
     initialMarking: int = 0
+    weight: int = 0
     inputTransitions: List[str] = field(default_factory = list)
     outputTransitions: List[str] = field(default_factory = list)
 
@@ -82,9 +83,7 @@ class PetriNet:
     def parsePNML(self, filePath):
         try:
             tree = ET.parse(filePath)
-            print('this',tree)
             root = tree.getroot()
-            print('this',root)
         except Exception as e:
             raise Exception(f"Lỗi đọc tệp PNML: {e}")
 
@@ -115,7 +114,23 @@ class PetriNet:
             placeID = placeElement.get('id')
             placeName = self.getName(placeElement)
             placeInitialMarking = self.getInitialMarking(placeElement)
-            self.places[placeID] = Place(placeID, placeName, placeInitialMarking)
+            
+            # --- CODE MỚI: Đọc weight ---
+            placeWeight = 0
+            try:
+                # Thử lấy attribute 'weight', mặc định là 0
+                placeWeight = int(placeElement.get('weight', 0))
+            except ValueError:
+                placeWeight = 0
+            # ---------------------------
+
+            # Cập nhật constructor với weight
+            self.places[placeID] = Place(
+                id=placeID, 
+                name=placeName, 
+                initialMarking=placeInitialMarking, 
+                weight=placeWeight # <--- THÊM weight VÀO ĐÂY
+            )
 
     #tạo ra các transition
     def parseTransitions(self, netElement: ET.Element):
@@ -176,6 +191,12 @@ class PetriNet:
         print("Initial Marking:")
         for a, b in sorted(self.places.items()):
             print(f"  {a} = {b.initialMarking}")
+
+    def getWeightMap(self): 
+        sortedPlaceIds = sorted(self.places.keys())
+        # Trả về map {place_id: weight} theo thứ tự đã sort
+        weightMap = {pID: self.places[pID].weight for pID in sortedPlaceIds}
+        return weightMap
 
 
     # --- PHẦN MÃ MỚI CHO TASK 2 ---
@@ -238,16 +259,58 @@ class PetriNet:
                     
         print(f"BFS hoàn tất. Tìm thấy tổng cộng {len(visited)} trạng thái có thể đạt được.")
         return visited
+if __name__ == "__main__":
+    import os
+    import time
 
-# if __name__ == "__main__":
-#     net = PetriNet()
-#     try:
-#         if net.parsePNML('data/test.pnml'):
-#             print("\n--- Biểu Diễn Petri Net Nội Bộ ---")
-#             net.printPetriNet()
-#             print("\nInitial Marking Vector (theo ID Place được sắp xếp):")
-#             print(net.getInitialMarkingVector())
-#     except FileNotFoundError:
-#         print("Lỗi: Không tìm thấy tệp 'test.pnml'. Vui lòng kiểm tra lại đường dẫn.")
-#     except Exception as e:
-#         print(f"Lỗi xảy ra trong quá trình phân tích PNML: {e}")
+    # Danh sách các file cần test cho Task 1
+    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+
+    print(f"{'='*30} TASK 1: PARSER & CONSISTENCY CHECK {'='*30}")
+
+    for filename in files:
+        # Xử lý đường dẫn file (hỗ trợ cả chạy từ thư mục con hoặc thư mục gốc)
+        filepath = f'../data/{filename}'
+        if not os.path.exists(filepath):
+             filepath = f'data/{filename}'
+
+        print(f"\n{'='*20} {filename} {'='*20}")
+        
+        print(f"\n>>> Đang xử lý file: {filename}")
+        start_time = time.time()
+
+        try:
+            # 1. Khởi tạo và Parse
+            net = PetriNet()
+            if not os.path.exists(filepath):
+                print(f"   [SKIP] Không tìm thấy file: {filepath}")
+                continue
+            
+            success = net.parsePNML(filepath)
+            
+            if success:
+                # 2. In thông tin thống kê cơ bản
+                print(f"   + Parse thành công!")
+                print(f"   + Số lượng Places: {len(net.places)}")
+                print(f"   + Số lượng Transitions: {len(net.transitions)}")
+                print(f"   + Số lượng Arcs: {len(net.arcs)}")
+                print(f"   + Initial Marking Vector: {net.getInitialMarkingVector()}")
+                
+                # 3. Kiểm tra tính nhất quán
+                print("   + Kết quả verifyConsistency():")
+                net.verifyConsistency()
+                
+                # 4. (Tùy chọn) In chi tiết nếu file nhỏ
+                if len(net.places) < 10:
+                    print("\n   --- Chi tiết mạng ---")
+                    net.printPetriNet()
+            
+            run_time = time.time() - start_time
+            print(f"   -> Thời gian thực thi: {run_time:.4f}s")
+
+        except Exception as e:
+            print(f"   [ERROR] Lỗi khi xử lý file {filename}: {e}")
+            import traceback
+            traceback.print_exc()
+
+    print("\n" + "="*80)

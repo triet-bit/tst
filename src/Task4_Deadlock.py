@@ -3,16 +3,17 @@ from pyeda.boolalg.bdd import BDDZERO, BDDONE
 import pulp 
 
 class DeadlockDetectorILP:
-    #khởi tạo Deadloc Detector với symbolicNet đã được parsed từ file PNML
+    # Khởi tạo Deadlock Detector với symbolicNet đã được parsed từ file PNML
     def __init__(self, symbolicNet):
         self.net = symbolicNet
         self.places = self.net.places
         self.transitions = self.net.transitions
 
-    #Tìm deadlock bằng cách kết hợp ILP  và BDD.
+    # Tìm deadlock bằng cách kết hợp ILP và BDD.
     def detectDeadlock(self, reachableMarkingsBDD): 
         
-        # Khởi tạo bài toán ILP
+        # [CHANGE 1]: Quay lại LpMinimize hoặc không set gì cả (mặc định) để solver tìm nghiệm đầu tiên thấy.
+        # Điều này giúp tránh việc lao đầu vào tìm các nghiệm "nhiều token" nhưng unreachable.
         ilpProblem = pulp.LpProblem("Deadlock_Detector", pulp.LpMaximize)
         
         # Tạo biến ILP: placeVars[p] = 1 nếu place p có token, ngược lại = 0
@@ -22,54 +23,49 @@ class DeadlockDetectorILP:
         for transitionName, transitionObj in self.transitions.items():
             inputPlaces = transitionObj.inputPlaces
             
-            # Nếu transition không có input, nó luôn enable -> Không bao giờ có deadlock
+            # [KEEP LOGIC FIX]: Giữ lại logic này để đảm bảo đúng đắn.
+            # Nếu transition không có input, nó LUÔN enable -> Không bao giờ có Deadlock.
             if not inputPlaces:
-                continue 
+                ilpProblem += 1 <= 0, f"Always_Enabled_{transitionName}"
+                continue
             
             # sum(x[p]) <= len(inputs) - 1
             inputPlaceVars = [placeVars[p] for p in inputPlaces]
             ilpProblem += pulp.lpSum(inputPlaceVars) <= len(inputPlaces) - 1, f"Disable_{transitionName}"
 
-        #Tìm ứng viên từ ILP -> Kiểm tra bằng BDD
+        # Tìm ứng viên từ ILP -> Kiểm tra bằng BDD
         iterationCount = 0
         while True:
             iterationCount += 1
             # Giải ILP
             solveStatus = ilpProblem.solve(pulp.PULP_CBC_CMD(msg=0))
             
-            # Nếu không tìm thấy nghiệm ILP, các marking luôn có token -> Không tồn tại marking nào (kể cả không reachable) làm chết hệ thống
+            # Nếu không tìm thấy nghiệm ILP -> Hệ thống Live
             if solveStatus != pulp.LpStatusOptimal:
                 print("The system is Live! No Deadlock Found.")
                 return False, None, iterationCount
             
-            # Trích xuất candidateMarking (Marking ứng viên) từ kết quả ILP
+            # Trích xuất candidateMarking
             candidateMarkingMap = {p: int(pulp.value(placeVars[p]) or 0) for p in self.places}
             
             # Kiểm tra xem candidateMarking có thuộc tập Reachable không
-            # Tạo biểu thức BDD cho marking này
             candidateBDDExpr = BDDONE
             for pName, val in candidateMarkingMap.items():
-                BDDVarIndex = self.net.place_mappings[pName]
-                if val == 1:
-                    candidateBDDExpr &= self.net.X[BDDVarIndex]
-                else:
-                    candidateBDDExpr &= ~self.net.X[BDDVarIndex]
+                if pName in self.net.place_mappings:
+                    BDDVarIndex = self.net.place_mappings[pName]
+                    if val == 1:
+                        candidateBDDExpr &= self.net.X[BDDVarIndex]
+                    else:
+                        candidateBDDExpr &= ~self.net.X[BDDVarIndex]
             
             # Giao BDD: Reachable & Candidate
-            # Nếu kết quả khác Zero -> Tìm thấy Deadlock thật sự
             if not (reachableMarkingsBDD & candidateBDDExpr).is_zero():
-                
-                # Chỉ in những Place có token (giá trị = 1) cho gọn
-                deadlock_places = {p: v for p, v in candidateMarkingMap.items() if v > 0}
-            
+                # Tìm thấy Deadlock thật sự
                 deadlockVector = [candidateMarkingMap[p] for p in self.places]
                 return True, deadlockVector, iterationCount
             
             else:
-                # Trường hợp Dead Marking nhưng Unreachable 
-                # "Cut Constraint" để loại bỏ nghiệm này và tìm nghiệm khác.
-                # sum(vars_is_1) - sum(vars_is_0) <= count(vars_is_1) - 1
-                
+                # Dead Marking nhưng Unreachable -> Thêm Cut Constraint
                 activeVars = [placeVars[p] for p, v in candidateMarkingMap.items() if v == 1]
                 inactiveVars = [placeVars[p] for p, v in candidateMarkingMap.items() if v == 0]
                 
@@ -79,23 +75,27 @@ class DeadlockDetectorILP:
 if __name__ == "__main__":
     import time
     import os
-    from Parser import PetriNet
-    from task3 import SymbolicPetriNet
+    from Task1_Parser import PetriNet
+    from Task3_Symbolic import SymbolicPetriNet
 
     # Danh sách file cần test
-    files = ['task4_basic.pnml', 'task4_medium.pnml', 'task4_deadlockSpurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
 
     for filename in files:
         filepath = f'../data/{filename}'
+        if not os.path.exists(filepath):
+             filepath = f'data/{filename}'
 
         print(f"\n{'='*20} {filename} {'='*20}")
         
-        # Bắt đầu tính giờ
         start_time = time.time()
         
         try:
             # 1. Parse
             net = PetriNet()
+            if not os.path.exists(filepath):
+                print(f"Lỗi: Không tìm thấy file {filepath}")
+                continue
             net.parsePNML(filepath)
             
             # 2. Xây dựng BDD
@@ -108,14 +108,12 @@ if __name__ == "__main__":
             detector = DeadlockDetectorILP(sym_net)
             is_deadlock, vector, iters = detector.detectDeadlock(reachable_bdd)
             
-            # Kết thúc tính giờ
             run_time = time.time() - start_time
 
             # --- IN KẾT QUẢ ---
             print(f"-> Places: {len(net.places)}")
             print(f"-> Transitions: {len(net.transitions)}")
             
-            # Đếm số trạng thái (nếu thư viện pyeda hỗ trợ satisfy_count, hoặc để 'N/A' nếu lỗi)
             try:
                 count = int(reachable_bdd.satisfy_count())
                 print(f"-> Reachable States (BDD nodes): {count}")
@@ -131,5 +129,7 @@ if __name__ == "__main__":
             
         except Exception as e:
             print(f"LỖI KHI CHẠY FILE NÀY: {e}")
+            import traceback
+            traceback.print_exc()
             
     print("\n" + "="*60)

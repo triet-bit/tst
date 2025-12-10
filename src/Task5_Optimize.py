@@ -5,8 +5,8 @@ import functools
 import subprocess
 import copy 
 import numpy as np
-from Parser import *
-from Explicit import *
+from Task1_Parser import *
+from Task2_Explicit import *
 class OptimizingTargetFunc: 
     def __init__(self, reachables,weights,image): 
         self.reachables = [np.array(reachable) for reachable in reachables]
@@ -234,3 +234,94 @@ class OptimizingTargetFunc:
         solve(start_node, 0, 0, [])
 
         return int(self.best_val), self.best_path
+
+
+if __name__ == "__main__":
+    import time
+    import os
+    # Import class Symbolic từ file Task3 (đảm bảo file Task3_Symbolic.py nằm cùng thư mục)
+    from Task3_Symbolic import SymbolicPetriNet
+
+    # Danh sách các file test (Dựa theo ảnh anh cung cấp)
+    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+
+    print(f"{'='*30} TASK 5: OPTIMIZATION {'='*30}")
+
+    for filename in files:
+        filepath = f'../data/{filename}'
+        
+        # Kiểm tra file tồn tại
+        if not os.path.exists(filepath):
+            print(f"[SKIP] Không tìm thấy file: {filepath}")
+            continue
+
+        print(f"\n>>> Đang xử lý file: {filename}")
+        
+        try:
+            # 1. Parse PNML và lấy Trọng số
+            net = PetriNet()
+            if not net.parsePNML(filepath):
+                continue
+            
+            # Lấy vector trọng số (đảm bảo thứ tự sort theo ID place)
+            weight_map = net.getWeightMap()
+            weights = list(weight_map.values())
+            print(f"   + Weights vector: {weights}")
+
+            # 2. Chuẩn bị dữ liệu cho Naive Method (Cần tập reachable tường minh)
+            print("   + Đang chạy Explicit Search (cho Naive Method)...")
+            explicit_start = time.time()
+            # Lưu ý: Hàm này trả về set(tuple), cần convert sang list(list)
+            explicit_markings_set = net.get_explicit_reachable_markings()
+            explicit_markings_list = [list(m) for m in explicit_markings_set]
+            print(f"     -> Tìm thấy {len(explicit_markings_list)} trạng thái (Time: {time.time()-explicit_start:.4f}s)")
+
+            # 3. Chuẩn bị dữ liệu cho Symbolic Method (Cần BDD Image)
+            print("   + Đang xây dựng BDD Image (cho DP & BnB)...")
+            sym_start = time.time()
+            sym_net = SymbolicPetriNet(init_state=net.getInitialMarkingMap(),
+                                       places=list(net.places.keys()),
+                                       transitions=net.transitions)
+            bdd_image = sym_net.build_graph() # Hàm này trả về node BDD đại diện tập Reachable
+            print(f"     -> BDD xây dựng xong (Time: {time.time()-sym_start:.4f}s)")
+
+            # 4. KHỞI TẠO BỘ TỐI ƯU HÓA
+            optimizer = OptimizingTargetFunc(
+                reachables=explicit_markings_list,
+                weights=weights,
+                image=bdd_image
+            )
+
+            print("\n   --- SO SÁNH HIỆU NĂNG 3 PHƯƠNG PHÁP ---")
+
+            # --- Method 1: Naive (Brute Force) ---
+            t1 = time.time()
+            val_naive, vec_naive = optimizer.naive_method()
+            time_naive = time.time() - t1
+            print(f"   [1] Naive Method:       Max = {val_naive} | Time = {time_naive:.6f}s")
+
+            # --- Method 2: Dynamic Programming on BDD ---
+            t2 = time.time()
+            val_dp, vec_dp = optimizer.dynamic_programming_method()
+            time_dp = time.time() - t2
+            print(f"   [2] Dynamic Prog (BDD): Max = {val_dp} | Time = {time_dp:.6f}s")
+
+            # --- Method 3: Branch and Bound on BDD ---
+            t3 = time.time()
+            val_bnb, vec_bnb = optimizer.branch_and_bound_method()
+            time_bnb = time.time() - t3
+            print(f"   [3] Branch & Bound:     Max = {val_bnb} | Time = {time_bnb:.6f}s")
+
+            # 5. Kiểm tra kết quả
+            if val_naive == val_dp == val_bnb:
+                print(f"   => KẾT QUẢ KHỚP NHAU! Vector tối ưu: {vec_bnb}")
+            else:
+                print(f"   => CẢNH BÁO: Kết quả lệch nhau!")
+                print(f"      Naive: {val_naive}, DP: {val_dp}, BnB: {val_bnb}")
+
+        except Exception as e:
+            print(f"   [ERROR] Lỗi khi chạy file {filename}: {e}")
+            import traceback
+            traceback.print_exc()
+            
+    print("\n" + "="*80)
