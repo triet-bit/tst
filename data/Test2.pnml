@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<pnml>
+  <net id="medium_net">
+    <place id="Producer_Ready">
+        <name><text>Producer_Ready</text></name>
+        <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="Buffer">
+        <name><text>Buffer</text></name>
+    </place>
+    <place id="Buffer_Space">
+        <name><text>Buffer_Space</text></name>
+        <initialMarking><text>3</text></initialMarking>
+    </place>
+    <place id="Consumer_Ready">
+        <name><text>Consumer_Ready</text></name>
+        <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="Consumer_Broken">
+        <name><text>Consumer_Broken</text></name>
+    </place>
+
+    <transition id="T_Produce">
+        <name><text>Produce</text></name>
+    </transition>
+    <arc id="a1" source="Producer_Ready" target="T_Produce"/>
+    <arc id="a2" source="Buffer_Space" target="T_Produce"/>
+    <arc id="a3" source="T_Produce" target="Producer_Ready"/>
+    <arc id="a4" source="T_Produce" target="Buffer"/>
+
+    <transition id="T_Consume">
+        <name><text>Consume</text></name>
+    </transition>
+    <arc id="a5" source="Consumer_Ready" target="T_Consume"/>
+    <arc id="a6" source="Buffer" target="T_Consume"/>
+    <arc id="a7" source="T_Consume" target="Consumer_Ready"/>
+    <arc id="a8" source="T_Consume" target="Buffer_Space"/>
+
+    <transition id="T_Break">
+        <name><text>Break_Machine</text></name>
+    </transition>
+    <arc id="a9" source="Consumer_Ready" target="T_Break"/>
+    <arc id="a10" source="T_Break" target="Consumer_Broken"/>
+  </net>
+</pnml>
