@@ -1,5 +1,5 @@
-from utils.Parser import PetriNet
-from utils.DFS import ReachabilityProbing
+from src.Parser import PetriNet
+from src.Explicit import ReachabilityProbing
 
 # res = []
 # def dfs(i,init_state,transitions): 
