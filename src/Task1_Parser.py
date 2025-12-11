@@ -98,7 +98,6 @@ class PetriNet:
         self.parsePlaces(netElement)
         self.parseTransitions(netElement)
         self.parseArcs(netElement) 
-        self.verifyConsistency()
         return True
     
     #dùng để tìm ra danh sách các thẻ cùng loại (place, transition, arc)
@@ -264,12 +263,12 @@ if __name__ == "__main__":
     import time
 
     # Danh sách các file cần test cho Task 1
-    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Test1_Spurious.pnml']
 
     print(f"{'='*30} TASK 1: PARSER & CONSISTENCY CHECK {'='*30}")
 
     for filename in files:
-        # Xử lý đường dẫn file (hỗ trợ cả chạy từ thư mục con hoặc thư mục gốc)
+        # Xử lý đường dẫn file
         filepath = f'../data/{filename}'
         if not os.path.exists(filepath):
              filepath = f'data/{filename}'

@@ -5,6 +5,9 @@ import subprocess
 import copy 
 import numpy as np
 import tracemalloc
+import sys
+import os
+import time
 from Task1_Parser import *
 from Task2_Explicit import *
 
@@ -97,18 +100,21 @@ class SymbolicPetriNet:
         R = self.encoded_init_state
         i = 0
         while True:
+            # Tính trạng thái tiếp theo
             next_R = self.compute_image(R)
             
+            # Hợp với trạng thái cũ
             new_total_R = R | next_R
             
             # Kiểm tra hội tụ (Fixed point)
             if new_total_R.equivalent(R):
-                print(f"  Converged at iteration {i}. Total states encoded in BDD.")
-                break
+                # Đã hội tụ, trả về R và số vòng lặp i
+                return R, i
             
             R = new_total_R
             i += 1
-        return R
+            
+        return R, i
 
 def graph2image(graph, output_name="bdd"): 
     dot_file = f"{output_name}.dot"
@@ -125,30 +131,26 @@ def graph2image(graph, output_name="bdd"):
         print(f"   [WARNING] Không thể tạo ảnh (cần cài đặt Graphviz). File dot vẫn được lưu tại: {dot_file}")
 
 if __name__ == "__main__":
-    import os
-    import time
-
     # Danh sách file test cho Task 3
-    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml']
 
     print(f"{'='*30} TASK 3: SYMBOLIC REACHABILITY (BDD) {'='*30}")
 
     for filename in files:
         filepath = f'../data/{filename}'
         if not os.path.exists(filepath):
-             filepath = f'data/{filename}'
+             filepath = f'data/{filename}' # Fallback
+        
+        if not os.path.exists(filepath): continue
 
         print(f"\n{'='*20} {filename} {'='*20}")
-
-        print(f"\n>>> Đang xử lý file: {filename}")
+        print(f">>> Đang xử lý file: {filename}")
+        
         start_time = time.time()
 
         try:
             # 1. Parse
             net = PetriNet()
-            if not os.path.exists(filepath):
-                print(f"   [SKIP] Không tìm thấy file: {filepath}")
-                continue
             net.parsePNML(filepath)
             
             # 2. Setup Symbolic Net
@@ -162,27 +164,36 @@ if __name__ == "__main__":
             # 3. Build BDD Graph
             print(f"   + Đang xây dựng BDD (Reachability Analysis)...")
             tracemalloc.start()
-            bdd_image = petri_net_bdd.build_graph()
+            
+            # --- CẬP NHẬT: Nhận về cả số vòng lặp ---
+            bdd_image, iterations = petri_net_bdd.build_graph()
+            
             current_mem, peak_mem = tracemalloc.get_traced_memory()
             tracemalloc.stop()
-            # 4. In kết quả
-            # Đếm số node BDD (kích thước biểu diễn)
-            print(f"   + BDD Object ID: {id(bdd_image.node)}")
-            
-            # In biểu thức logic (chỉ in nếu ngắn)
-            expr = bdd2expr(bdd_image)
-            expr_str = str(expr)
 
-            print(f"   + Logical Expression: {expr_str}")
+            # 4. In kết quả chi tiết
+            run_time = time.time() - start_time
+            
+            print("-" * 40)
+            print(f"   [KẾT QUẢ]")
+            print(f"   + Số vòng lặp (Iterations): {iterations}")
+            
+            # Đếm tổng số trạng thái đạt được (Reachable Markings)
+            # Hàm satisfy_count() trả về số lượng tổ hợp biến làm hàm BDD = 1
+            try:
+                total_states = bdd_image.satisfy_count()
+                print(f"   + Tổng số trạng thái (Reachable States): {int(total_states)}")
+            except:
+                print(f"   + Tổng số trạng thái: (Quá lớn để đếm)")
+
+            print(f"   + Thời gian thực thi: {run_time:.4f}s")
+            print(f"   + Bộ nhớ tiêu thụ (Peak): {peak_mem / 1024 / 1024:.4f} MB")
+            print("-" * 40)
 
             # 5. Tạo ảnh minh họa (tên file ảnh dựa theo tên file pnml)
-            base_name = os.path.splitext(filename)[0]
-            graph2image(bdd_image, output_name=f"bdd_{base_name}")
-
-            run_time = time.time() - start_time
-            print(f"   -> Thời gian thực thi: {run_time:.4f}s")
-
-            print(f"   -> Bộ nhớ tiêu thụ (Peak): {peak_mem / 1024 / 1024:.4f} MB")
+            if len(net.places) < 20: # Chỉ vẽ nếu mạng nhỏ
+                base_name = os.path.splitext(filename)[0]
+                graph2image(bdd_image, output_name=f"Minh_hoa_{base_name}")
 
         except Exception as e:
             print(f"   [ERROR] Lỗi khi xử lý file {filename}: {e}")

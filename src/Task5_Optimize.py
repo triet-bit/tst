@@ -8,11 +8,21 @@ import numpy as np
 from Task1_Parser import *
 from Task2_Explicit import *
 class OptimizingTargetFunc: 
-    def __init__(self, reachables,weights,image): 
+    def __init__(self, reachables,weights,image, sym_net): 
         self.reachables = [np.array(reachable) for reachable in reachables]
         self.image = image
         self.weights = np.array(weights)
         self.n_places = len(self.weights)
+        self.root_to_index = {}
+
+        if hasattr(sym_net, 'X'):
+            for i in range(self.n_places):
+                if i < len(sym_net.X):
+                    # .node.root là ID định danh của biến trong hệ thống PyEDA
+                    bdd_var_id = sym_net.X[i].node.root
+                    self.root_to_index[bdd_var_id] = i
+        else:
+            print("[ERROR] sym_net truyền vào không phải là object SymbolicPetriNet hợp lệ!")
 
     # Xử lý bằng Brute force
     def naive_method(self): 
@@ -169,11 +179,11 @@ class OptimizingTargetFunc:
                     return
 
             # Base case 1: Đường cụt (False)
-            if node.root == -1:
+            if node == BDDZERO.node:
                 return
 
             # Base case 2: Về đích (True)
-            if node.root == -2:
+            if node == BDDONE.node:
                 # Cộng nốt các trọng số dương còn lại
                 final_score = current_score
                 suffix_path = []
@@ -198,7 +208,7 @@ class OptimizingTargetFunc:
                 return
 
             # --- XỬ LÝ REDUCED BDD (Biến bị "nhảy") ---
-            var_index = node.root - 1
+            var_index = self.root_to_index.get(node.root, i)
             if var_index > i:
                 # Tính điểm các biến bị thiếu (Greedy: dương lấy 1, âm lấy 0)
                 gap_score = 0
@@ -243,7 +253,7 @@ if __name__ == "__main__":
     from Task3_Symbolic import SymbolicPetriNet
 
     # Danh sách các file test (Dựa theo ảnh anh cung cấp)
-    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'eval_opt_deep.pnml']
 
     print(f"{'='*30} TASK 5: OPTIMIZATION {'='*30}")
 
@@ -289,7 +299,8 @@ if __name__ == "__main__":
             optimizer = OptimizingTargetFunc(
                 reachables=explicit_markings_list,
                 weights=weights,
-                image=bdd_image
+                image=bdd_image,
+                sym_net = sym_net
             )
 
             print("\n   --- SO SÁNH HIỆU NĂNG 3 PHƯƠNG PHÁP ---")
