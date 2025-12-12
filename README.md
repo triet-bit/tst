@@ -53,6 +53,8 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
      sudo dnf install graphviz
      ```
 
+> [!WARNING]
+> Nếu sử dụng hệ điều hành Windows, khuyến nghị sử dụng WSL để chạy các chương trình một cách mượt mà. Trong WSL, cài đặt môi trường ảo (venv), sau đó cài đặt các package và thư viện cần thiết như trên.
 
 ## Cấu trúc thư mục  
 
@@ -69,7 +71,6 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
 │── Task5_Optimize.py
 └── README.md              
 ```
-
 
 
 ## Hướng dẫn chạy chương trình:  
