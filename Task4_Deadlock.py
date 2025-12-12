@@ -87,6 +87,7 @@ if __name__ == "__main__":
                 print(f"Lỗi: Không tìm thấy file {filepath}")
                 continue
             net.parsePNML(filepath)
+            net.verifyConsistency()
             
             sym_net = SymbolicPetriNet(init_state=net.getInitialMarkingMap(),
                                        places=list(net.places.keys()),

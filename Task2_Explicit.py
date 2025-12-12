@@ -52,6 +52,7 @@ if __name__ == "__main__":
                 print(f"Không tìm thấy file: {filepath}")
                 continue
             net.parsePNML(filepath)
+            net.verifyConsistency()
 
             reachable_markings = net.get_explicit_reachable_markings()
             

@@ -1,0 +1,145 @@
+<?xml version="1.0" ?>
+<pnml>
+  <net id="n1">
+    <place id="P_Start" weight="0">
+      <name>
+        <text>P_Start</text>
+      </name>
+      <initialMarking>
+        <text>1</text>
+      </initialMarking>
+    </place>
+    <place id="P_Trap" weight="10">
+      <name>
+        <text>P_Trap</text>
+      </name>
+    </place>
+    <transition id="T_Trap">
+      <name>
+        <text>T_Trap</text>
+      </name>
+    </transition>
+    <arc id="P_Start_to_T_Trap" source="P_Start" target="T_Trap"/>
+    <arc id="T_Trap_to_P_Trap" source="T_Trap" target="P_Trap"/>
+    <place id="P_Chain_0000" weight="0">
+      <name>
+        <text>P_Chain_0000</text>
+      </name>
+    </place>
+    <transition id="T_0000">
+      <name>
+        <text>T_0000</text>
+      </name>
+    </transition>
+    <arc id="P_Start_to_T_0000" source="P_Start" target="T_0000"/>
+    <arc id="T_0000_to_P_Chain_0000" source="T_0000" target="P_Chain_0000"/>
+    <place id="P_Chain_0001" weight="0">
+      <name>
+        <text>P_Chain_0001</text>
+      </name>
+    </place>
+    <transition id="T_0001">
+      <name>
+        <text>T_0001</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0000_to_T_0001" source="P_Chain_0000" target="T_0001"/>
+    <arc id="T_0001_to_P_Chain_0001" source="T_0001" target="P_Chain_0001"/>
+    <place id="P_Chain_0002" weight="0">
+      <name>
+        <text>P_Chain_0002</text>
+      </name>
+    </place>
+    <transition id="T_0002">
+      <name>
+        <text>T_0002</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0001_to_T_0002" source="P_Chain_0001" target="T_0002"/>
+    <arc id="T_0002_to_P_Chain_0002" source="T_0002" target="P_Chain_0002"/>
+    <place id="P_Chain_0003" weight="0">
+      <name>
+        <text>P_Chain_0003</text>
+      </name>
+    </place>
+    <transition id="T_0003">
+      <name>
+        <text>T_0003</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0002_to_T_0003" source="P_Chain_0002" target="T_0003"/>
+    <arc id="T_0003_to_P_Chain_0003" source="T_0003" target="P_Chain_0003"/>
+    <place id="P_Chain_0004" weight="0">
+      <name>
+        <text>P_Chain_0004</text>
+      </name>
+    </place>
+    <transition id="T_0004">
+      <name>
+        <text>T_0004</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0003_to_T_0004" source="P_Chain_0003" target="T_0004"/>
+    <arc id="T_0004_to_P_Chain_0004" source="T_0004" target="P_Chain_0004"/>
+    <place id="P_Chain_0005" weight="0">
+      <name>
+        <text>P_Chain_0005</text>
+      </name>
+    </place>
+    <transition id="T_0005">
+      <name>
+        <text>T_0005</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0004_to_T_0005" source="P_Chain_0004" target="T_0005"/>
+    <arc id="T_0005_to_P_Chain_0005" source="T_0005" target="P_Chain_0005"/>
+    <place id="P_Chain_0006" weight="0">
+      <name>
+        <text>P_Chain_0006</text>
+      </name>
+    </place>
+    <transition id="T_0006">
+      <name>
+        <text>T_0006</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0005_to_T_0006" source="P_Chain_0005" target="T_0006"/>
+    <arc id="T_0006_to_P_Chain_0006" source="T_0006" target="P_Chain_0006"/>
+    <place id="P_Chain_0007" weight="0">
+      <name>
+        <text>P_Chain_0007</text>
+      </name>
+    </place>
+    <transition id="T_0007">
+      <name>
+        <text>T_0007</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0006_to_T_0007" source="P_Chain_0006" target="T_0007"/>
+    <arc id="T_0007_to_P_Chain_0007" source="T_0007" target="P_Chain_0007"/>
+    <place id="P_Chain_0008" weight="0">
+      <name>
+        <text>P_Chain_0008</text>
+      </name>
+    </place>
+    <transition id="T_0008">
+      <name>
+        <text>T_0008</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0007_to_T_0008" source="P_Chain_0007" target="T_0008"/>
+    <arc id="T_0008_to_P_Chain_0008" source="T_0008" target="P_Chain_0008"/>
+    <place id="Z_Target_Gold" weight="10000">
+      <name>
+        <text>Z_Target_Gold</text>
+      </name>
+    </place>
+    <transition id="T_0009">
+      <name>
+        <text>T_0009</text>
+      </name>
+    </transition>
+    <arc id="P_Chain_0008_to_T_0009" source="P_Chain_0008" target="T_0009"/>
+    <arc id="T_0009_to_Z_Target_Gold" source="T_0009" target="Z_Target_Gold"/>
+  </net>
+</pnml>

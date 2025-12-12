@@ -164,6 +164,7 @@ if __name__ == "__main__":
         try:
             net = PetriNet()
             net.parsePNML(filepath)
+            net.verifyConsistency()
             
             petri_net_bdd = SymbolicPetriNet(
                 init_state=net.getInitialMarkingMap(),

@@ -178,6 +178,7 @@ class PetriNet:
             print("+ Kết quả kiểm tra tính ổn định: Hoàn thành, không có lỗi.")
         else:
             print("+ Kết quả kiểm tra tính ổn định: Có cảnh báo/lỗi.")
+            sys.exit(1) # Dừng chương trình
 
     #in ra petri net 
     def printPetriNet(self):
