@@ -112,14 +112,13 @@ if __name__ == "__main__":
         filepath = f'../data/{filename}'
         if not os.path.exists(filepath): filepath = f'data/{filename}'
         if not os.path.exists(filepath): continue
-
+        print(f"\n{'='*20} {filename} {'='*20}")
         try:
             net = PetriNet()
             net.parsePNML(filepath)
             net.verifyConsistency()
             
             # Explicit
-            print("   [1] Running Explicit Reachability (BFS)...")
             tracemalloc.start()
             start_ex = time.time()
             
@@ -134,11 +133,8 @@ if __name__ == "__main__":
             time_ex = time.time() - start_ex
             _, peak_ex = tracemalloc.get_traced_memory()
             tracemalloc.stop()
-            print(f"       -> Done. Found {num_explicit} states.")
-
 
             # Symbolic
-            print("   [2] Running Symbolic Reachability (BDD)...")
             petri_net_bdd = SymbolicPetriNet(
                 init_state=net.getInitialMarkingMap(),
                 places=list(net.places.keys()),
@@ -158,8 +154,6 @@ if __name__ == "__main__":
                 num_sym = int(bdd_image.satisfy_count())
             except:
                 num_sym = -1 # Quá lớn
-
-            print(f"       -> Done. Converged in {iterations} iterations.")
 
             print("\n" + "-"*65)
             print(f"{'METRIC':<20} | {'EXPLICIT (BFS)':<20} | {'SYMBOLIC (BDD)':<20}")

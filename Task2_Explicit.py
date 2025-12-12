@@ -33,10 +33,11 @@ if __name__ == "__main__":
     import os
     import time
     
+    print(f"{'='*60}")
+    print(f"{' TASK 2: EXPLICIT REACHABILITY':^60}")
+    print(f"{'='*60}")
+    
     files = ['Test1.pnml', 'Test2.pnml']
-
-    print(f"{'='*30} TASK 2: EXPLICIT REACHABILITY {'='*30}")
-
     for filename in files:
         filepath = f'../data/{filename}'
         if not os.path.exists(filepath):

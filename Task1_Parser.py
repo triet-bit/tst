@@ -263,10 +263,11 @@ if __name__ == "__main__":
     import os
     import time
 
-    # Danh sách các file cần test cho Task 1
     files = ['Test1.pnml', 'Test2.pnml', 'Task1_Spurious.pnml']
 
-    print(f"{'='*30} TASK 1: PARSER & CONSISTENCY CHECK {'='*30}")
+    print(f"{'='*60}")
+    print(f"{'TASK 1: PARSER & CONSISTENCY CHECK':^60}")
+    print(f"{'='*60}")
 
     for filename in files:
         # Xử lý đường dẫn file

@@ -139,7 +139,9 @@ class OptimizingTargetFunc:
 if __name__ == "__main__":
     files = ['Test1.pnml', 'Task5_medium.pnml', 'Task5_deep.pnml']
 
-    print(f"{'='*30} TASK 5: OPTIMIZATION {'='*30}")
+    print(f"{'='*60}")
+    print(f"{' TASK 5: OPTIMIZATION':^60}")
+    print(f"{'='*60}")
 
     for filename in files:
         filepath = f'../data/{filename}'
