@@ -128,7 +128,7 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
   python3 Task3_Symbolic.py  
   ```
 
-  **Output**: Biểu thức logic của BDD, số lượng node BDD, bộ nhớ tiêu thụ, tạo ra các file ảnh bdd_TestX.png minh họa đồ thị BDD. Sau đó so sánh giữa 2 phương pháp BDD(Symbolic) và BFS(Explicit).
+  **Output**: Biểu thức logic của BDD, số lượng node BDD, bộ nhớ tiêu thụ, tạo ra các file ảnh bdd_TestX.png minh họa đồ thị BDD. Sau đó so sánh hiệu năng giữa 2 phương pháp BDD (Symbolic) và BFS (Explicit).
   
 ---
 
