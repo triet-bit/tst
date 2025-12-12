@@ -110,7 +110,7 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
   python3 Task2_Expicit.py
   ```
 
-  **Output**: Tổng số trạng thái tìm thấy và danh sách các trạng thái (nếu số lượng nhỏ).
+  **Output**: Tổng số trạng thái tìm thấy và danh sách các trạng thái.
   
 ---
 
@@ -128,7 +128,7 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
   python3 Task3_Symbolic.py  
   ```
 
-  **Output**: Biểu thức logic của BDD, số lượng node BDD, bộ nhớ tiêu thụ, tạo ra các file ảnh bdd_TestX.png minh họa đồ thị BDD.
+  **Output**: Biểu thức logic của BDD, số lượng node BDD, bộ nhớ tiêu thụ, tạo ra các file ảnh bdd_TestX.png minh họa đồ thị BDD. Sau đó so sánh giữa 2 phương pháp BDD(Symbolic) và BFS(Explicit).
   
 ---
 
@@ -147,7 +147,7 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
   ```
 
 
-  **Output**: Mạng Petri đang chạy có Deadlock hay không. Nếu có, in ra vector trạng thái Deadlock.
+  **Output**: Mạng Petri đang chạy có Deadlock hay không. Nếu có, in ra vector trạng thái Deadlock. Nếu có nghiệm ảo thì báo rằng hệ thống sống, không có Deadlock.
   
 ---
 
@@ -158,7 +158,6 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
    Chương trình so sánh 3 phương pháp:  
    
    1. **Naive**: Duyệt toàn bộ tập trạng thái tường minh (từ Task 2).  
-   2. **Dynamic** Programming: Quy hoạch động trực tiếp trên các node của BDD.  
    3. **Branch & Bound**: Nhánh cận trên cấu trúc BDD.Bashpython Task5_Optimize.py
 
  - **Windows**:
@@ -170,7 +169,7 @@ python Task5_Optimize.py
 python3 Task5_Optimize.py 
 ```
    
-  **Output**: Giá trị tối ưu (Max value) và thời gian thực thi của cả 3 phương pháp để so sánh hiệu năng.
+  **Output**: Giá trị tối ưu và thời gian thực thi của cả 2 phương pháp để so sánh hiệu năng.
   
 
 ## Dữ liệu kiểm thử   
