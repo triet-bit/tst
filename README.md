@@ -168,7 +168,7 @@ python3 Task5_Optimize.py
   **Output**: Giá trị tối ưu (Max value) và thời gian thực thi của cả 3 phương pháp để so sánh hiệu năng.
   
 
-## Dữ liệu kiểm thử (Test Data)  
+## Dữ liệu kiểm thử   
 Chương trình mặc định chạy trên danh sách các file sau (được cấu hình trong hàm main):  
 
 - Test1.pnml  
