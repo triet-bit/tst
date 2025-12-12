@@ -34,7 +34,7 @@ if __name__ == "__main__":
     import time
     
     # Danh sách file test cho Task 2
-    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml']
 
     print(f"{'='*30} TASK 2: EXPLICIT REACHABILITY {'='*30}")
 

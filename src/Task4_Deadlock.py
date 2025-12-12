@@ -12,8 +12,6 @@ class DeadlockDetectorILP:
     # Tìm deadlock bằng cách kết hợp ILP và BDD.
     def detectDeadlock(self, reachableMarkingsBDD): 
         
-        # [CHANGE 1]: Quay lại LpMinimize hoặc không set gì cả (mặc định) để solver tìm nghiệm đầu tiên thấy.
-        # Điều này giúp tránh việc lao đầu vào tìm các nghiệm "nhiều token" nhưng unreachable.
         ilpProblem = pulp.LpProblem("Deadlock_Detector", pulp.LpMaximize)
         
         # Tạo biến ILP: placeVars[p] = 1 nếu place p có token, ngược lại = 0
@@ -23,7 +21,6 @@ class DeadlockDetectorILP:
         for transitionName, transitionObj in self.transitions.items():
             inputPlaces = transitionObj.inputPlaces
             
-            # [KEEP LOGIC FIX]: Giữ lại logic này để đảm bảo đúng đắn.
             # Nếu transition không có input, nó LUÔN enable -> Không bao giờ có Deadlock.
             if not inputPlaces:
                 ilpProblem += 1 <= 0, f"Always_Enabled_{transitionName}"
@@ -79,7 +76,7 @@ if __name__ == "__main__":
     from Task3_Symbolic import SymbolicPetriNet
 
     # Danh sách file cần test
-    files = ['Test1.pnml', 'Test2.pnml', 'Test_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Test4_Spurious.pnml']
 
     for filename in files:
         filepath = f'../data/{filename}'
