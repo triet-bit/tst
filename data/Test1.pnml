@@ -17,7 +17,9 @@
     <place id="A_Has_R1">
         <name><text>A_Holding_R1</text></name>
     </place>
-    <place id="A_Done"><name><text>A_Finished</text></name></place>
+    <place id="A_Done">
+        <name><text>A_Finished</text></name>
+    </place>
 
     <place id="B_Ready">
         <name><text>B_Ready</text></name>
@@ -26,26 +28,38 @@
     <place id="B_Has_R2">
         <name><text>B_Holding_R2</text></name>
     </place>
-    <place id="B_Done"><name><text>B_Finished</text></name></place>
+    <place id="B_Done">
+        <name><text>B_Finished</text></name>
+    </place>
 
-    <transition id="A_Grab_R1"><name><text>A_Grab_R1</text></name></transition>
-    <arc source="A_Ready" target="A_Grab_R1"/>
-    <arc source="R1" target="A_Grab_R1"/>
-    <arc source="A_Grab_R1" target="A_Has_R1"/>
+    <transition id="A_Grab_R1">
+        <name><text>A_Grab_R1</text></name>
+    </transition>
+    <transition id="A_Grab_R2">
+        <name><text>A_Grab_R2</text></name>
+    </transition>
 
-    <transition id="A_Grab_R2"><name><text>A_Grab_R2</text></name></transition>
-    <arc source="A_Has_R1" target="A_Grab_R2"/>
-    <arc source="R2" target="A_Grab_R2"/>
-    <arc source="A_Grab_R2" target="A_Done"/>
+    <transition id="B_Grab_R2">
+        <name><text>B_Grab_R2</text></name>
+    </transition>
+    <transition id="B_Grab_R1">
+        <name><text>B_Grab_R1</text></name>
+    </transition>
 
-    <transition id="B_Grab_R2"><name><text>B_Grab_R2</text></name></transition>
-    <arc source="B_Ready" target="B_Grab_R2"/>
-    <arc source="R2" target="B_Grab_R2"/>
-    <arc source="B_Grab_R2" target="B_Has_R2"/>
+    <arc id="a1" source="A_Ready" target="A_Grab_R1"/>
+    <arc id="a2" source="R1" target="A_Grab_R1"/>
+    <arc id="a3" source="A_Grab_R1" target="A_Has_R1"/>
 
-    <transition id="B_Grab_R1"><name><text>B_Grab_R1</text></name></transition>
-    <arc source="B_Has_R2" target="B_Grab_R1"/>
-    <arc source="R1" target="B_Grab_R1"/>
-    <arc source="B_Grab_R1" target="B_Done"/>
+    <arc id="a4" source="A_Has_R1" target="A_Grab_R2"/>
+    <arc id="a5" source="R2" target="A_Grab_R2"/>
+    <arc id="a6" source="A_Grab_R2" target="A_Done"/>
+
+    <arc id="a7" source="B_Ready" target="B_Grab_R2"/>
+    <arc id="a8" source="R2" target="B_Grab_R2"/>
+    <arc id="a9" source="B_Grab_R2" target="B_Has_R2"/>
+
+    <arc id="a10" source="B_Has_R2" target="B_Grab_R1"/>
+    <arc id="a11" source="R1" target="B_Grab_R1"/>
+    <arc id="a12" source="B_Grab_R1" target="B_Done"/>
   </net>
 </pnml>

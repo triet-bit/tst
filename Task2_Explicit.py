@@ -33,7 +33,6 @@ if __name__ == "__main__":
     import os
     import time
     
-    # Danh sách file test cho Task 2
     files = ['Test1.pnml', 'Test2.pnml']
 
     print(f"{'='*30} TASK 2: EXPLICIT REACHABILITY {'='*30}")
@@ -45,38 +44,32 @@ if __name__ == "__main__":
 
         print(f"\n{'='*20} {filename} {'='*20}")
 
-        print(f"\n>>> Đang xử lý file: {filename}")
         start_time = time.time()
 
         try:
-            # 1. Parse
             net = PetriNet()
             if not os.path.exists(filepath):
-                print(f"   [SKIP] Không tìm thấy file: {filepath}")
+                print(f"Không tìm thấy file: {filepath}")
                 continue
             net.parsePNML(filepath)
 
-            # 2. Chạy thuật toán BFS/Explicit
-            print(f"   + Đang chạy BFS tìm không gian trạng thái...")
             reachable_markings = net.get_explicit_reachable_markings()
             
-            # 3. In kết quả
             count = len(reachable_markings)
-            print(f"   + Tổng số trạng thái tìm thấy: {count}")
+            print(f"+ Tổng số trạng thái tìm thấy: {count}")
             
-            # Chỉ in danh sách nếu số lượng nhỏ để tránh tràn màn hình
             if count <= 20:
-                print(f"   + Danh sách các trạng thái (Markings):")
+                print(f"+ Danh sách các trạng thái (Markings):")
                 sorted_markings = sorted(list(reachable_markings))
                 for m in sorted_markings:
                     print(f"     {m}")
             else:
-                print(f"   (Danh sách quá dài, ẩn chi tiết...)")
+                print(f"(Danh sách quá dài, ẩn chi tiết...)")
 
             run_time = time.time() - start_time
-            print(f"   -> Thời gian thực thi: {run_time:.4f}s")
+            print(f"-> Thời gian thực thi: {run_time:.4f}s")
 
         except Exception as e:
-            print(f"   [ERROR] Lỗi khi xử lý file {filename}: {e}")
+            print(f"[ERROR] Lỗi khi xử lý file {filename}: {e}")
 
-    print("\n" + "="*80)
+    print("\n" + "="*60)

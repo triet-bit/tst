@@ -175,9 +175,9 @@ class PetriNet:
                 allGood = False
             
         if allGood:
-            print("Kiểm tra tính nhất quán cấu trúc cơ bản: Hoàn thành.")
+            print("+ Kết quả kiểm tra tính ổn định: Hoàn thành, không có lỗi.")
         else:
-            print("Kiểm tra tính nhất quán cấu trúc cơ bản: Có cảnh báo/lỗi.")
+            print("+ Kết quả kiểm tra tính ổn định: Có cảnh báo/lỗi.")
 
     #in ra petri net 
     def printPetriNet(self):
@@ -186,7 +186,7 @@ class PetriNet:
         print(f"Arc ({len(self.arcs)}):")
         for a in self.arcs:
             # Loại bỏ hiển thị weight
-            print(f" {a.id}: {a.source} -> {a.target}")
+            print(f"  {a.id}: {a.source} -> {a.target}")
         print("Initial Marking:")
         for a, b in sorted(self.places.items()):
             print(f"  {a} = {b.initialMarking}")
@@ -263,7 +263,7 @@ if __name__ == "__main__":
     import time
 
     # Danh sách các file cần test cho Task 1
-    files = ['Test1.pnml', 'Test2.pnml', 'Test1_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Task1_Spurious.pnml']
 
     print(f"{'='*30} TASK 1: PARSER & CONSISTENCY CHECK {'='*30}")
 
@@ -275,41 +275,39 @@ if __name__ == "__main__":
 
         print(f"\n{'='*20} {filename} {'='*20}")
         
-        print(f"\n>>> Đang xử lý file: {filename}")
+        print(f"\n{filename}")
         start_time = time.time()
 
         try:
             # 1. Khởi tạo và Parse
             net = PetriNet()
             if not os.path.exists(filepath):
-                print(f"   [SKIP] Không tìm thấy file: {filepath}")
+                print(f"[SKIP] Không tìm thấy file: {filepath}")
                 continue
             
             success = net.parsePNML(filepath)
             
             if success:
                 # 2. In thông tin thống kê cơ bản
-                print(f"   + Parse thành công!")
-                print(f"   + Số lượng Places: {len(net.places)}")
-                print(f"   + Số lượng Transitions: {len(net.transitions)}")
-                print(f"   + Số lượng Arcs: {len(net.arcs)}")
-                print(f"   + Initial Marking Vector: {net.getInitialMarkingVector()}")
+                print(f"+ Số lượng Places: {len(net.places)}")
+                print(f"+ Số lượng Transitions: {len(net.transitions)}")
+                print(f"+ Số lượng Arcs: {len(net.arcs)}")
+                print(f"+ Initial Marking Vector: {net.getInitialMarkingVector()}")
                 
                 # 3. Kiểm tra tính nhất quán
-                print("   + Kết quả verifyConsistency():")
                 net.verifyConsistency()
                 
                 # 4. (Tùy chọn) In chi tiết nếu file nhỏ
                 if len(net.places) < 10:
-                    print("\n   --- Chi tiết mạng ---")
+                    print("\n------------- Chi tiết mạng -------------")
                     net.printPetriNet()
             
             run_time = time.time() - start_time
-            print(f"   -> Thời gian thực thi: {run_time:.4f}s")
+            print(f"Thời gian thực thi: {run_time:.4f}s")
 
         except Exception as e:
-            print(f"   [ERROR] Lỗi khi xử lý file {filename}: {e}")
+            print(f"[ERROR] Lỗi khi xử lý file {filename}: {e}")
             import traceback
             traceback.print_exc()
 
-    print("\n" + "="*80)
+    print("\n" + "="*60)
