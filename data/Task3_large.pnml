@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+ <net id="philo_20" type="http://www.pnml.org/version-2010/grammar/ptnet">
+  <page id="page0">
+    <place id="fork_0" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_0" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_0" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_1" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_1" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_1" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_2" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_2" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_2" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_3" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_3" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_3" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_4" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_4" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_4" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_5" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_5" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_5" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_6" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_6" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_6" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_7" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_7" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_7" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_8" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_8" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_8" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_9" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_9" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_9" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_10" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_10" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_10" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_11" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_11" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_11" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_12" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_12" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_12" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_13" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_13" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_13" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_14" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_14" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_14" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_15" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_15" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_15" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_16" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_16" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_16" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_17" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_17" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_17" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_18" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_18" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_18" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <place id="fork_19" weight="0">
+      <name><text>Fork</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="think_19" weight="0">
+      <name><text>Thinking</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="eat_19" weight="10">
+      <name><text>Eating</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+    <transition id="take_0">
+      <name><text>Take_0</text></name>
+    </transition>
+    <arc id="a_take_0_1" source="think_0" target="take_0"/>
+    <arc id="a_take_0_2" source="fork_0" target="take_0"/>
+    <arc id="a_take_0_3" source="fork_1" target="take_0"/>
+    <arc id="a_take_0_out" source="take_0" target="eat_0"/>
+    <transition id="put_0">
+      <name><text>Put_0</text></name>
+    </transition>
+    <arc id="a_put_0_in" source="eat_0" target="put_0"/>
+    <arc id="a_put_0_1" source="put_0" target="think_0"/>
+    <arc id="a_put_0_2" source="put_0" target="fork_0"/>
+    <arc id="a_put_0_3" source="put_0" target="fork_1"/>
+    <transition id="take_1">
+      <name><text>Take_1</text></name>
+    </transition>
+    <arc id="a_take_1_1" source="think_1" target="take_1"/>
+    <arc id="a_take_1_2" source="fork_1" target="take_1"/>
+    <arc id="a_take_1_3" source="fork_2" target="take_1"/>
+    <arc id="a_take_1_out" source="take_1" target="eat_1"/>
+    <transition id="put_1">
+      <name><text>Put_1</text></name>
+    </transition>
+    <arc id="a_put_1_in" source="eat_1" target="put_1"/>
+    <arc id="a_put_1_1" source="put_1" target="think_1"/>
+    <arc id="a_put_1_2" source="put_1" target="fork_1"/>
+    <arc id="a_put_1_3" source="put_1" target="fork_2"/>
+    <transition id="take_2">
+      <name><text>Take_2</text></name>
+    </transition>
+    <arc id="a_take_2_1" source="think_2" target="take_2"/>
+    <arc id="a_take_2_2" source="fork_2" target="take_2"/>
+    <arc id="a_take_2_3" source="fork_3" target="take_2"/>
+    <arc id="a_take_2_out" source="take_2" target="eat_2"/>
+    <transition id="put_2">
+      <name><text>Put_2</text></name>
+    </transition>
+    <arc id="a_put_2_in" source="eat_2" target="put_2"/>
+    <arc id="a_put_2_1" source="put_2" target="think_2"/>
+    <arc id="a_put_2_2" source="put_2" target="fork_2"/>
+    <arc id="a_put_2_3" source="put_2" target="fork_3"/>
+    <transition id="take_3">
+      <name><text>Take_3</text></name>
+    </transition>
+    <arc id="a_take_3_1" source="think_3" target="take_3"/>
+    <arc id="a_take_3_2" source="fork_3" target="take_3"/>
+    <arc id="a_take_3_3" source="fork_4" target="take_3"/>
+    <arc id="a_take_3_out" source="take_3" target="eat_3"/>
+    <transition id="put_3">
+      <name><text>Put_3</text></name>
+    </transition>
+    <arc id="a_put_3_in" source="eat_3" target="put_3"/>
+    <arc id="a_put_3_1" source="put_3" target="think_3"/>
+    <arc id="a_put_3_2" source="put_3" target="fork_3"/>
+    <arc id="a_put_3_3" source="put_3" target="fork_4"/>
+    <transition id="take_4">
+      <name><text>Take_4</text></name>
+    </transition>
+    <arc id="a_take_4_1" source="think_4" target="take_4"/>
+    <arc id="a_take_4_2" source="fork_4" target="take_4"/>
+    <arc id="a_take_4_3" source="fork_5" target="take_4"/>
+    <arc id="a_take_4_out" source="take_4" target="eat_4"/>
+    <transition id="put_4">
+      <name><text>Put_4</text></name>
+    </transition>
+    <arc id="a_put_4_in" source="eat_4" target="put_4"/>
+    <arc id="a_put_4_1" source="put_4" target="think_4"/>
+    <arc id="a_put_4_2" source="put_4" target="fork_4"/>
+    <arc id="a_put_4_3" source="put_4" target="fork_5"/>
+    <transition id="take_5">
+      <name><text>Take_5</text></name>
+    </transition>
+    <arc id="a_take_5_1" source="think_5" target="take_5"/>
+    <arc id="a_take_5_2" source="fork_5" target="take_5"/>
+    <arc id="a_take_5_3" source="fork_6" target="take_5"/>
+    <arc id="a_take_5_out" source="take_5" target="eat_5"/>
+    <transition id="put_5">
+      <name><text>Put_5</text></name>
+    </transition>
+    <arc id="a_put_5_in" source="eat_5" target="put_5"/>
+    <arc id="a_put_5_1" source="put_5" target="think_5"/>
+    <arc id="a_put_5_2" source="put_5" target="fork_5"/>
+    <arc id="a_put_5_3" source="put_5" target="fork_6"/>
+    <transition id="take_6">
+      <name><text>Take_6</text></name>
+    </transition>
+    <arc id="a_take_6_1" source="think_6" target="take_6"/>
+    <arc id="a_take_6_2" source="fork_6" target="take_6"/>
+    <arc id="a_take_6_3" source="fork_7" target="take_6"/>
+    <arc id="a_take_6_out" source="take_6" target="eat_6"/>
+    <transition id="put_6">
+      <name><text>Put_6</text></name>
+    </transition>
+    <arc id="a_put_6_in" source="eat_6" target="put_6"/>
+    <arc id="a_put_6_1" source="put_6" target="think_6"/>
+    <arc id="a_put_6_2" source="put_6" target="fork_6"/>
+    <arc id="a_put_6_3" source="put_6" target="fork_7"/>
+    <transition id="take_7">
+      <name><text>Take_7</text></name>
+    </transition>
+    <arc id="a_take_7_1" source="think_7" target="take_7"/>
+    <arc id="a_take_7_2" source="fork_7" target="take_7"/>
+    <arc id="a_take_7_3" source="fork_8" target="take_7"/>
+    <arc id="a_take_7_out" source="take_7" target="eat_7"/>
+    <transition id="put_7">
+      <name><text>Put_7</text></name>
+    </transition>
+    <arc id="a_put_7_in" source="eat_7" target="put_7"/>
+    <arc id="a_put_7_1" source="put_7" target="think_7"/>
+    <arc id="a_put_7_2" source="put_7" target="fork_7"/>
+    <arc id="a_put_7_3" source="put_7" target="fork_8"/>
+    <transition id="take_8">
+      <name><text>Take_8</text></name>
+    </transition>
+    <arc id="a_take_8_1" source="think_8" target="take_8"/>
+    <arc id="a_take_8_2" source="fork_8" target="take_8"/>
+    <arc id="a_take_8_3" source="fork_9" target="take_8"/>
+    <arc id="a_take_8_out" source="take_8" target="eat_8"/>
+    <transition id="put_8">
+      <name><text>Put_8</text></name>
+    </transition>
+    <arc id="a_put_8_in" source="eat_8" target="put_8"/>
+    <arc id="a_put_8_1" source="put_8" target="think_8"/>
+    <arc id="a_put_8_2" source="put_8" target="fork_8"/>
+    <arc id="a_put_8_3" source="put_8" target="fork_9"/>
+    <transition id="take_9">
+      <name><text>Take_9</text></name>
+    </transition>
+    <arc id="a_take_9_1" source="think_9" target="take_9"/>
+    <arc id="a_take_9_2" source="fork_9" target="take_9"/>
+    <arc id="a_take_9_3" source="fork_10" target="take_9"/>
+    <arc id="a_take_9_out" source="take_9" target="eat_9"/>
+    <transition id="put_9">
+      <name><text>Put_9</text></name>
+    </transition>
+    <arc id="a_put_9_in" source="eat_9" target="put_9"/>
+    <arc id="a_put_9_1" source="put_9" target="think_9"/>
+    <arc id="a_put_9_2" source="put_9" target="fork_9"/>
+    <arc id="a_put_9_3" source="put_9" target="fork_10"/>
+    <transition id="take_10">
+      <name><text>Take_10</text></name>
+    </transition>
+    <arc id="a_take_10_1" source="think_10" target="take_10"/>
+    <arc id="a_take_10_2" source="fork_10" target="take_10"/>
+    <arc id="a_take_10_3" source="fork_11" target="take_10"/>
+    <arc id="a_take_10_out" source="take_10" target="eat_10"/>
+    <transition id="put_10">
+      <name><text>Put_10</text></name>
+    </transition>
+    <arc id="a_put_10_in" source="eat_10" target="put_10"/>
+    <arc id="a_put_10_1" source="put_10" target="think_10"/>
+    <arc id="a_put_10_2" source="put_10" target="fork_10"/>
+    <arc id="a_put_10_3" source="put_10" target="fork_11"/>
+    <transition id="take_11">
+      <name><text>Take_11</text></name>
+    </transition>
+    <arc id="a_take_11_1" source="think_11" target="take_11"/>
+    <arc id="a_take_11_2" source="fork_11" target="take_11"/>
+    <arc id="a_take_11_3" source="fork_12" target="take_11"/>
+    <arc id="a_take_11_out" source="take_11" target="eat_11"/>
+    <transition id="put_11">
+      <name><text>Put_11</text></name>
+    </transition>
+    <arc id="a_put_11_in" source="eat_11" target="put_11"/>
+    <arc id="a_put_11_1" source="put_11" target="think_11"/>
+    <arc id="a_put_11_2" source="put_11" target="fork_11"/>
+    <arc id="a_put_11_3" source="put_11" target="fork_12"/>
+    <transition id="take_12">
+      <name><text>Take_12</text></name>
+    </transition>
+    <arc id="a_take_12_1" source="think_12" target="take_12"/>
+    <arc id="a_take_12_2" source="fork_12" target="take_12"/>
+    <arc id="a_take_12_3" source="fork_13" target="take_12"/>
+    <arc id="a_take_12_out" source="take_12" target="eat_12"/>
+    <transition id="put_12">
+      <name><text>Put_12</text></name>
+    </transition>
+    <arc id="a_put_12_in" source="eat_12" target="put_12"/>
+    <arc id="a_put_12_1" source="put_12" target="think_12"/>
+    <arc id="a_put_12_2" source="put_12" target="fork_12"/>
+    <arc id="a_put_12_3" source="put_12" target="fork_13"/>
+    <transition id="take_13">
+      <name><text>Take_13</text></name>
+    </transition>
+    <arc id="a_take_13_1" source="think_13" target="take_13"/>
+    <arc id="a_take_13_2" source="fork_13" target="take_13"/>
+    <arc id="a_take_13_3" source="fork_14" target="take_13"/>
+    <arc id="a_take_13_out" source="take_13" target="eat_13"/>
+    <transition id="put_13">
+      <name><text>Put_13</text></name>
+    </transition>
+    <arc id="a_put_13_in" source="eat_13" target="put_13"/>
+    <arc id="a_put_13_1" source="put_13" target="think_13"/>
+    <arc id="a_put_13_2" source="put_13" target="fork_13"/>
+    <arc id="a_put_13_3" source="put_13" target="fork_14"/>
+    <transition id="take_14">
+      <name><text>Take_14</text></name>
+    </transition>
+    <arc id="a_take_14_1" source="think_14" target="take_14"/>
+    <arc id="a_take_14_2" source="fork_14" target="take_14"/>
+    <arc id="a_take_14_3" source="fork_15" target="take_14"/>
+    <arc id="a_take_14_out" source="take_14" target="eat_14"/>
+    <transition id="put_14">
+      <name><text>Put_14</text></name>
+    </transition>
+    <arc id="a_put_14_in" source="eat_14" target="put_14"/>
+    <arc id="a_put_14_1" source="put_14" target="think_14"/>
+    <arc id="a_put_14_2" source="put_14" target="fork_14"/>
+    <arc id="a_put_14_3" source="put_14" target="fork_15"/>
+    <transition id="take_15">
+      <name><text>Take_15</text></name>
+    </transition>
+    <arc id="a_take_15_1" source="think_15" target="take_15"/>
+    <arc id="a_take_15_2" source="fork_15" target="take_15"/>
+    <arc id="a_take_15_3" source="fork_16" target="take_15"/>
+    <arc id="a_take_15_out" source="take_15" target="eat_15"/>
+    <transition id="put_15">
+      <name><text>Put_15</text></name>
+    </transition>
+    <arc id="a_put_15_in" source="eat_15" target="put_15"/>
+    <arc id="a_put_15_1" source="put_15" target="think_15"/>
+    <arc id="a_put_15_2" source="put_15" target="fork_15"/>
+    <arc id="a_put_15_3" source="put_15" target="fork_16"/>
+    <transition id="take_16">
+      <name><text>Take_16</text></name>
+    </transition>
+    <arc id="a_take_16_1" source="think_16" target="take_16"/>
+    <arc id="a_take_16_2" source="fork_16" target="take_16"/>
+    <arc id="a_take_16_3" source="fork_17" target="take_16"/>
+    <arc id="a_take_16_out" source="take_16" target="eat_16"/>
+    <transition id="put_16">
+      <name><text>Put_16</text></name>
+    </transition>
+    <arc id="a_put_16_in" source="eat_16" target="put_16"/>
+    <arc id="a_put_16_1" source="put_16" target="think_16"/>
+    <arc id="a_put_16_2" source="put_16" target="fork_16"/>
+    <arc id="a_put_16_3" source="put_16" target="fork_17"/>
+    <transition id="take_17">
+      <name><text>Take_17</text></name>
+    </transition>
+    <arc id="a_take_17_1" source="think_17" target="take_17"/>
+    <arc id="a_take_17_2" source="fork_17" target="take_17"/>
+    <arc id="a_take_17_3" source="fork_18" target="take_17"/>
+    <arc id="a_take_17_out" source="take_17" target="eat_17"/>
+    <transition id="put_17">
+      <name><text>Put_17</text></name>
+    </transition>
+    <arc id="a_put_17_in" source="eat_17" target="put_17"/>
+    <arc id="a_put_17_1" source="put_17" target="think_17"/>
+    <arc id="a_put_17_2" source="put_17" target="fork_17"/>
+    <arc id="a_put_17_3" source="put_17" target="fork_18"/>
+    <transition id="take_18">
+      <name><text>Take_18</text></name>
+    </transition>
+    <arc id="a_take_18_1" source="think_18" target="take_18"/>
+    <arc id="a_take_18_2" source="fork_18" target="take_18"/>
+    <arc id="a_take_18_3" source="fork_19" target="take_18"/>
+    <arc id="a_take_18_out" source="take_18" target="eat_18"/>
+    <transition id="put_18">
+      <name><text>Put_18</text></name>
+    </transition>
+    <arc id="a_put_18_in" source="eat_18" target="put_18"/>
+    <arc id="a_put_18_1" source="put_18" target="think_18"/>
+    <arc id="a_put_18_2" source="put_18" target="fork_18"/>
+    <arc id="a_put_18_3" source="put_18" target="fork_19"/>
+    <transition id="take_19">
+      <name><text>Take_19</text></name>
+    </transition>
+    <arc id="a_take_19_1" source="think_19" target="take_19"/>
+    <arc id="a_take_19_2" source="fork_19" target="take_19"/>
+    <arc id="a_take_19_3" source="fork_0" target="take_19"/>
+    <arc id="a_take_19_out" source="take_19" target="eat_19"/>
+    <transition id="put_19">
+      <name><text>Put_19</text></name>
+    </transition>
+    <arc id="a_put_19_in" source="eat_19" target="put_19"/>
+    <arc id="a_put_19_1" source="put_19" target="think_19"/>
+    <arc id="a_put_19_2" source="put_19" target="fork_19"/>
+    <arc id="a_put_19_3" source="put_19" target="fork_0"/>
+  </page>
+ </net>
+</pnml>

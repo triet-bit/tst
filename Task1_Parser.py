@@ -263,7 +263,7 @@ if __name__ == "__main__":
     import os
     import time
 
-    files = ['Test1.pnml', 'Test2.pnml', 'Task1_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Task1_consistencyCheck.pnml']
 
     print(f"{'='*60}")
     print(f"{'TASK 1: PARSER & CONSISTENCY CHECK':^60}")
@@ -277,7 +277,6 @@ if __name__ == "__main__":
 
         print(f"\n{'='*20} {filename} {'='*20}")
         
-        print(f"\n{filename}")
         start_time = time.time()
 
         try:
@@ -311,5 +310,3 @@ if __name__ == "__main__":
             print(f"[ERROR] Lỗi khi xử lý file {filename}: {e}")
             import traceback
             traceback.print_exc()
-
-    print("\n" + "="*60)

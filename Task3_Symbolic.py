@@ -102,7 +102,7 @@ class SymbolicPetriNet:
 
 if __name__ == "__main__":
     # Danh sách file test
-    files = ['Test1.pnml', 'Test2.pnml', 'Task3_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Task3_large.pnml']
 
     print(f"{'='*60}")
     print(f"{'TASK 3 BENCHMARK: EXPLICIT vs SYMBOLIC':^60}")
@@ -182,5 +182,3 @@ if __name__ == "__main__":
 
         except Exception as e:
             print(f"   [ERROR] {e}")
-
-    print("\n" + "="*60)

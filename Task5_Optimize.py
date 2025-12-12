@@ -158,7 +158,7 @@ if __name__ == "__main__":
         # Nếu là file deep, chỉ chạy BnB (tắt Naive)
         if filename == 'Task5_deep.pnml' or filename == 'eval_opt_deep.pnml':
             run_naive = False
-            print("   [CONFIG] File lớn/sâu -> Chỉ chạy Branch & Bound.")
+            print("[CONFIG] File lớn/sâu -> Chỉ chạy Branch & Bound.")
 
         try:
             net = PetriNet()
@@ -170,7 +170,7 @@ if __name__ == "__main__":
 
             explicit_markings_list = []
             if run_naive:
-                print("   + Đang chạy Explicit Search (cho Naive Method)...")
+                print("+ Đang chạy Explicit Search (cho Naive Method)...")
                 explicit_start = time.time()
                 tracemalloc.start()
                 if hasattr(net, 'get_explicit_reachable_markings'):
@@ -182,11 +182,11 @@ if __name__ == "__main__":
                 explicit_end = time.time() - explicit_start
                 _, peak_ex = tracemalloc.get_traced_memory()
                 tracemalloc.stop
-                print(f"     -> Tìm thấy {len(explicit_markings_list)} trạng thái (Time: {explicit_end:.4f}s | Memory: {peak_ex/1024/1024:.4f} MB)")
+                print(f"-> Tìm thấy {len(explicit_markings_list)} trạng thái (Time: {explicit_end:.4f}s | Memory: {peak_ex/1024/1024:.4f} MB)")
             else:
-                print("   + [SKIP] Bỏ qua Explicit Search (Không cần cho BnB).")
+                print("+ [SKIP] Bỏ qua Explicit Search (Không cần cho BnB).")
 
-            print("   + Đang xây dựng BDD Image (cho BnB)...")
+            print("+ Đang xây dựng BDD Image (cho BnB)...")
             tracemalloc.start()
             sym_start = time.time()
             sym_net = SymbolicPetriNet(init_state=net.getInitialMarkingMap(),
@@ -196,7 +196,7 @@ if __name__ == "__main__":
             sym_end = time.time() - sym_start
             _, peak_sym = tracemalloc.get_traced_memory()
             tracemalloc.stop()
-            print(f"     -> BDD xây dựng xong (Time: {time.time()-sym_start:.4f}s | Memory: {peak_sym/1024/1024:.4f} MB)")
+            print(f"-> BDD xây dựng xong (Time: {time.time()-sym_start:.4f}s | Memory: {peak_sym/1024/1024:.4f} MB)")
 
             optimizer = OptimizingTargetFunc(
                 reachables=explicit_markings_list,
@@ -230,15 +230,14 @@ if __name__ == "__main__":
             # So sánh nếu chạy cả 2
             if run_naive:
                 if val_naive == val_bnb:
-                    print(f"   => KHỚP: Vector {vec_bnb}")
+                    print(f"=> KHỚP: Vector {vec_bnb}")
                 else:
-                    print(f"   => LỆCH: {val_naive} vs {val_bnb}")
+                    print(f"=> LỆCH: {val_naive} vs {val_bnb}")
             else:
-                 print(f"   => Kết quả BnB: Vector {vec_bnb}")
+                 print(f"=> Kết quả BnB: Vector {vec_bnb}")
 
         except Exception as e:
-            print(f"   [ERROR] Lỗi khi chạy file {filename}: {e}")
+            print(f"[ERROR] Lỗi khi chạy file {filename}: {e}")
             import traceback
             traceback.print_exc()
             
-    print("\n" + "="*80)

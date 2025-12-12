@@ -73,5 +73,3 @@ if __name__ == "__main__":
 
         except Exception as e:
             print(f"[ERROR] Lỗi khi xử lý file {filename}: {e}")
-
-    print("\n" + "="*60)

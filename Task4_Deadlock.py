@@ -35,7 +35,7 @@ class DeadlockDetectorILP:
             
             # ILP vô nghiệm thì hệ thống live
             if solveStatus != pulp.LpStatusOptimal:
-                print("Không có Deadlock.")
+                print("-> ILP vô nghiệm, hệ thống sống!")
                 return False, None, iterationCount
             
             # Trích xuất candidateMarking
@@ -124,4 +124,3 @@ if __name__ == "__main__":
             import traceback
             traceback.print_exc()
             
-    print("\n" + "="*60)
