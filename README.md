@@ -184,3 +184,11 @@ Chương trình mặc định chạy trên danh sách các file sau (được c�
 - Task5_deep.pnml
 
 Test1.pnml và Test2.pnml là 2 test chạy chung cho cả 5 task, còn với Task1_spurious.pnml là để kiểm tra tính ổn định của 1 mạng Petri, Task3_large.pnml dùng để so sánh hiệu suất giữa BDD(Symbolic) và BFS(ExPlicit), Task4_Spurious.pnml dùng để kiểm tra trường hợp mạng có nhiều Deadlocks giả trong Task 4, Task5_medium.pnml và Task5_deep.pnml dùng để test các phương pháp trong Task 5.
+
+## Danh sách thành viên
+
+- **Huỳnh Minh Triết** - 2353213
+- **Trần Duy Phước Nghĩa** - 2412275
+- **Phan Hải Phong** - 2412650
+- **Bùi Trịnh Nguyên Khải** - 2411551
+- **Huỳnh Trần Hữu Nghĩa** -  2412259
