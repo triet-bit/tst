@@ -130,7 +130,6 @@ class OptimizingTargetFunc:
                 solve(node.lo, i + 1, current_score, current_path + [0])
                 solve(node.hi, i + 1, current_score + self.weights[i], current_path + [1])
 
-        # Bắt đầu thuật toán
         start_node = self.image.node if hasattr(self.image, 'node') else self.image
         solve(start_node, 0, 0, [])
 
@@ -138,7 +137,6 @@ class OptimizingTargetFunc:
         return int(self.best_val), self.best_path, self.nodes_visited
 
 if __name__ == "__main__":
-    # Danh sách file test cụ thể theo yêu cầu
     files = ['Test1.pnml', 'Task5_medium.pnml', 'Task5_deep.pnml']
 
     print(f"{'='*30} TASK 5: OPTIMIZATION {'='*30}")
@@ -146,7 +144,7 @@ if __name__ == "__main__":
     for filename in files:
         filepath = f'../data/{filename}'
         if not os.path.exists(filepath):
-             filepath = f'data/{filename}' # Fallback path
+             filepath = f'data/{filename}' 
         
         if not os.path.exists(filepath):
             print(f"[SKIP] Không tìm thấy file: {filepath}")
@@ -154,7 +152,6 @@ if __name__ == "__main__":
 
         print(f"\n{'='*30} {filename} {'='*30}")
         
-        # --- CẤU HÌNH CHẠY ---
         run_naive = True
         # Nếu là file deep, chỉ chạy BnB (tắt Naive)
         if filename == 'Task5_deep.pnml' or filename == 'eval_opt_deep.pnml':
