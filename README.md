@@ -173,11 +173,6 @@ python3 Task5_Optimize.py
 Chương trình mặc định chạy trên danh sách các file sau (được cấu hình trong hàm main):  
 - Test1.pnml  
 - Test2.pnml  
-- Test_Spurious.pnml  
-Để thay đổi file input, bạn có thể chỉnh sửa biến files trong khối if __name__ == "__main__": ở cuối mỗi file code.  
-
-### Khắc phục sự cố thường gặp  
-Lỗi FileNotFoundError: [Errno 2] No such file or directory: 'dot':  
-Nguyên nhân: Máy chưa cài Graphviz hoặc chưa thêm vào PATH.  
-Khắc phục: Xem lại mục Cài đặt Graphviz ở trên.Lỗi liên quan đến cài đặt pyeda trên Windows:pyeda là thư viện C extension, đôi khi khó cài trên Windows. Nếu pip install pyeda thất bại, bạn có thể cần cài đặt Microsoft Visual C++ Build Tools trước.  
-Giải pháp thay thế: Sử dụng WSL (Windows Subsystem for Linux) hoặc Docker.  
+- Task1_Spurious.pnml
+- Task4_Spurious.pnml  
+Để thay đổi file input, bạn có thể chỉnh sửa biến files trong khối if __name__ == "__main__": ở cuối mỗi file code.    
