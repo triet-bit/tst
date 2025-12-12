@@ -75,13 +75,6 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
 
 ## Hướng dẫn chạy chương trình:  
 
->[!IMPORTANT]
->Cần chuyển đường dẫn đến thư mục **src** trước khi chạy chương trình.
->```
->cd src
->```  
-
----
 
 ### Task 1: Đọc và kiểm tra file PNML  
 
