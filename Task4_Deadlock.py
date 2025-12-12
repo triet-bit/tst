@@ -74,7 +74,7 @@ if __name__ == "__main__":
     print(f"{' TASK 4: DEADLOCK DETECTION':^60}")
     print(f"{'='*60}")
 
-    files = ['Test1.pnml', 'Test2.pnml', 'Task4_Spurious.pnml']
+    files = ['Test1.pnml', 'Test2.pnml', 'Task4_spurious.pnml']
 
     for filename in files:
         filepath = f'../data/{filename}'
