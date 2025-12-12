@@ -1,7 +1,7 @@
 # Bài Tập Lớn: Symbolic and Algebraic Reasoning in Petri Nets
 
 **Môn học:** Mô hình hóa Toán học (Mathematical Modeling) - CO2011  
-**Giảng viên hướng dẫn:** TS. Trịnh Văn Giang  
+**Giảng viên hướng dẫn:** TS. Mai Xuân Toàn  
 **Học kỳ:** 251 (2025 - 2026)
 
 
