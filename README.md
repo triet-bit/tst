@@ -62,8 +62,12 @@ Task 3 có chức năng xuất ảnh minh họa BDD (.png). Bạn cần cài đ�
 .
 ├── data/                  
 │   ├── Test1.pnml
+│   ├── Task1_consistencyCheck.pnml
 │   ├── Test2.pnml
-│   └── Test_Spurious.pnml                  
+│   ├── Task3_large.pnml
+│   ├── Task4_spurious.pnml
+│   ├── Task5_medium.pnml
+│   └── Test_deep.pnml                  
 │── Task1_Parser.py
 │── Task2_Explicit.py
 │── Task3_Symbolic.py
