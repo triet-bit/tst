@@ -20,7 +20,6 @@ def graph2image(graph, output_name="bdd"):
     
     try:
         subprocess.run(["dot", "-Tpng", dot_file, "-o", png_file], check=True)
-        # print(f"   [INFO] Đã tạo ảnh minh họa BDD: {png_file}")
     except (subprocess.CalledProcessError, FileNotFoundError):
         pass
 
@@ -114,8 +113,6 @@ if __name__ == "__main__":
         if not os.path.exists(filepath): filepath = f'data/{filename}'
         if not os.path.exists(filepath): continue
 
-        print(f"\n>>> PROCESSING: {filename}")
-        
         try:
             net = PetriNet()
             net.parsePNML(filepath)
