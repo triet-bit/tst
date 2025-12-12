@@ -173,6 +173,6 @@ python3 Task5_Optimize.py
 Chương trình mặc định chạy trên danh sách các file sau (được cấu hình trong hàm main):  
 - Test1.pnml  
 - Test2.pnml  
-- Task1_Spurious.pnml
-- Task4_Spurious.pnml
-Test1.pnml vaf Test2.pnml là 2 test chạy chung cho cả 5 task, còn với Task1_Spurious.pnml là để kiểm tra tính ổn định của 1 mạng Petri, Task4_Spurious.pnml dùng để kiểm tra trường hợp mạng có nhiều Deadlocks giả trong Task 4.
+- Task1_Spurious.pnml  
+- Task4_Spurious.pnml  
+Test1.pnml và Test2.pnml là 2 test chạy chung cho cả 5 task, còn với Task1_Spurious.pnml là để kiểm tra tính ổn định của 1 mạng Petri, Task4_Spurious.pnml dùng để kiểm tra trường hợp mạng có nhiều Deadlocks giả trong Task 4.
